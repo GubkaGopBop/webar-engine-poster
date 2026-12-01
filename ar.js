@@ -1,5 +1,5 @@
 import { connectControls } from './controls.js';
-import { makeEngine } from './engine.js';
+import { makeEngine, makeStudioEnvironment } from './engine.js';
 
 const status = document.getElementById('tracking-status');
 const controls = document.getElementById('ar-controls');
@@ -9,6 +9,7 @@ let liveVideo;
 let watch;
 let found = false;
 let closing = false;
+let environment;
 
 function state(next, message) {
   status.dataset.state = next;
@@ -45,6 +46,7 @@ document.getElementById('restart').addEventListener('click', () => location.relo
 window.addEventListener('pagehide', () => {
   closing = true;
   stopCamera();
+  environment?.dispose();
 });
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
@@ -59,7 +61,7 @@ window.addEventListener('arjs-video-loaded', (event) => {
     return;
   }
   clearTimeout(watch);
-  state('searching', 'Наведите камеру на квадрат Hiro. Для вида сбоку наклоните телефон.');
+  state('searching', 'Наведите камеру на квадрат с поршнем. Для вида сбоку наклоните телефон.');
   liveVideo?.srcObject?.getVideoTracks().forEach((track) => track.addEventListener('ended', () => {
     if (!closing) fail('Видеопоток остановлен.');
   }, { once: true }));
@@ -84,6 +86,14 @@ async function start() {
     A.registerComponent('engine-overlay', {
       init() {
         const engine = makeEngine(T);
+        const scene = this.el.sceneEl;
+        const lightModel = () => {
+          if (closing || !scene.renderer) return;
+          environment = makeStudioEnvironment(T, scene.renderer);
+          scene.object3D.environment = environment.texture;
+        };
+        if (scene.renderer) lightModel();
+        else scene.addEventListener('renderstart', lightModel, { once: true });
         engine.root.scale.setScalar(0.18);
         engine.root.position.set(0, 0.036, -0.12);
         engine.root.rotation.y = -0.24;

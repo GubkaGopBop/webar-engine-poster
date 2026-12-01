@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Учебный WebAR-плакат с интерактивным разрезом четырёхтактного двигателя.">
-  <meta name="theme-color" content="#101d26">
+  <meta name="theme-color" content="#f3efe7">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <title>Двигатель в разрезе — WebAR-плакат</title>
@@ -20,10 +20,10 @@
     <section class="intro" aria-labelledby="main-title">
       <div>
         <p class="eyebrow">Учебный WebAR-плакат</p>
-        <h1 id="main-title">Как работает<br>четырёхтактный двигатель</h1>
+        <h1 id="main-title">Четырёхтактный<br>двигатель</h1>
       </div>
       <div class="intro-actions">
-        <p>Поверните модель, чтобы рассмотреть поршень, шатун и клапаны. Для просмотра поверх плаката включите камеру.</p>
+        <p>Рассмотрите механизм в разрезе и проследите, как движутся поршень, шатун и клапаны.</p>
         <a class="button primary camera-button" href="ar.html">Включить AR-камеру</a>
       </div>
     </section>
@@ -31,14 +31,17 @@
     <section class="workspace" id="model" aria-label="Интерактивная модель двигателя">
       <div class="stage" id="stage">
         <header class="stage-top">
-          <strong>Двигатель в разрезе</strong>
-          <button class="ghost" id="reset-view" type="button" disabled>Сброс ракурса</button>
+          <strong>Интерактивный разрез</strong>
+          <div class="view-actions">
+            <button class="ghost" id="front-view" type="button" disabled>Вид спереди</button>
+            <button class="ghost" id="reset-view" type="button" disabled>Сброс ракурса</button>
+          </div>
         </header>
         <p id="viewer-message" class="viewer-message" role="status">Загрузка 3D-модели…</p>
         <span class="stage-hint">Перетаскивание — поворот · Прокрутка или щипок — масштаб</span>
       </div>
       <aside class="panel" aria-labelledby="cycle-title">
-        <h2 id="cycle-title">Рабочий цикл</h2>
+        <header class="cycle-header"><h2 id="cycle-title">Рабочий цикл</h2><span>2 оборота</span></header>
         <div class="phase-grid" role="group" aria-label="Выбор такта">
           <button type="button" data-phase="0" aria-pressed="true" style="--key:#67e4e6">Впуск<span>0–180°</span></button>
           <button type="button" data-phase="1" aria-pressed="false" style="--key:#ffe28b">Сжатие<span>180–360°</span></button>
@@ -71,11 +74,11 @@
         <ol>
           <li>Распечатайте плакат или откройте его на другом экране.</li>
           <li>На телефоне откройте WebAR по QR-коду и разрешите доступ к камере.</li>
-          <li>Наведите камеру на квадрат Hiro. Держите в кадре его чёрную рамку целиком.</li>
+          <li>Наведите камеру на квадрат с поршнем. Держите в кадре его чёрную рамку целиком.</li>
         </ol>
         <a class="button secondary" href="poster.html">Открыть плакат A4</a>
       </div>
-      <img class="marker-preview" src="hiro.png" alt="Метка Hiro с чёрной рамкой для распознавания в AR" width="160" height="160" loading="lazy">
+      <img class="marker-preview" src="piston-marker.png" alt="Метка с поршнем с чёрной рамкой для распознавания в AR" width="160" height="160" loading="lazy">
     </section>
   </main>
   <footer class="page-width site-footer"><span>Учебная модель. Цвет газа и фазы клапанов показаны условно.</span><a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a></footer>

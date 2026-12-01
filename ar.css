@@ -1,16 +1,18 @@
 html:has(.ar-body) { overflow: hidden; }
-.ar-body { background: #101d26; overflow: hidden; }
+.ar-body { color: #fbf3e7; background: #182527; overflow: hidden; }
 .ar-top, .ar-hud { position: fixed; z-index: 20; }
 .ar-top { display: flex; justify-content: space-between; gap: 8px; inset: max(12px, env(safe-area-inset-top)) 12px auto; }
-.ar-hud { bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(660px, calc(100% - 24px)); background: #14242ef2; border: 1px solid #536a78; border-radius: 12px; padding: 10px 12px; }
+.ar-hud { bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(660px, calc(100% - 24px)); background: #202a28f2; border: 1px solid #637169; border-radius: 10px; padding: 10px 12px; }
 #tracking-status { font-weight: 720; font-size: .94rem; color: #d7edff; }
 #tracking-status[data-state="found"] { color: #8eebc8; }
 #tracking-status[data-state="error"] { color: #ffc0a6; }
-.ar-hud p { margin: 4px 0 7px; color: var(--muted); line-height: 1.37; font-size: .87rem; }
+.ar-hud p { margin: 4px 0 7px; color: #dce2d7; line-height: 1.37; font-size: .89rem; }
 .ar-phase h1 { margin-top: 6px; color: var(--phase-color); font-size: 1.18rem; font-weight: 700; letter-spacing: 0; }
 .ar-actions { display: flex; align-items: stretch; gap: 7px; }
 .ar-phase-buttons { flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .ar-phase-buttons button { min-height: 42px; align-items: center; text-align: center; padding: 4px; }
+.ar-phase-buttons button { border-color: #68746d; color: #f9f0e2; background: #33423e; }
+.ar-phase-buttons button[aria-pressed="true"] { border-color: var(--key); color: var(--key); background: #3a4b45; }
 #target-guide { position: fixed; z-index: 10; inset: 0; pointer-events: none; display: grid; place-items: center; }
 #target-guide span { display: block; width: min(49vw, 245px); aspect-ratio: 1; border: 2px dashed #e2fcffcf; border-radius: 12px; box-shadow: 0 0 0 1px #162c37a0; }
 #arjs-video { pointer-events: none; z-index: 0 !important; }

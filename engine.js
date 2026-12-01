@@ -4,14 +4,16 @@ export function makeEngine(T) {
   const root = new T.Group();
   const metal = (color, metalness = 0.4, roughness = 0.35) =>
     new T.MeshStandardMaterial({ color, metalness, roughness });
-  const caseMetal = metal(0x28586a);
-  const darkSteel = metal(0x172b38);
-  const rim = metal(0x738a99, 0.54);
-  const steel = metal(0x99b3c3, 0.49);
-  const gold = metal(0xffb965, 0.43);
-  const intakeMat = metal(0x43ccd5, 0.25);
-  const exhaustMat = metal(0xe98e6b, 0.25);
-  const ceramic = metal(0xe7edf1, 0.12);
+  const caseMetal = metal(0x466064, 0.55, 0.41);
+  const darkSteel = metal(0x364043, 0.74, 0.33);
+  const rim = metal(0x849593, 0.71, 0.3);
+  const steel = metal(0xb8c3c0, 0.85, 0.22);
+  const gold = metal(0xd29558, 0.74, 0.27);
+  const gasket = metal(0x88442d, 0.48, 0.47);
+  const recess = metal(0x10191b, 0.22, 0.55);
+  const intakeMat = metal(0x409a8d, 0.56, 0.29);
+  const exhaustMat = metal(0xb55a35, 0.57, 0.31);
+  const ceramic = metal(0xf5ebd7, 0.08, 0.32);
   const gasMat = new T.MeshBasicMaterial({ color: phases[0].color, transparent: true, opacity: 0.25, depthWrite: false });
   const glow = new T.MeshBasicMaterial({ color: 0xffc460, transparent: true, opacity: 0.7, depthWrite: false });
   const surface = new T.Group();
@@ -35,21 +37,31 @@ export function makeEngine(T) {
   function ring(radius, tube, mat, x, y, z, parent) {
     return mesh(new T.TorusGeometry(radius, tube, 8, 36), mat, x, y, z, parent);
   }
-  function section(outer, inner, height, y, material, start, span) {
+  function turned(profile, material, x, y, z, parent) {
+    const points = profile.map(([r, height]) => new T.Vector2(r, height));
+    return mesh(new T.LatheGeometry(points, 56), material, x, y, z, parent);
+  }
+  function section(outer, inner, height, y, material, start, span, bevel = 0.009) {
     const cross = new T.Shape();
     cross.absarc(0, 0, outer, start, start + span, false);
     cross.absarc(0, 0, inner, start + span, start, true);
     cross.closePath();
-    const geo = new T.ExtrudeGeometry(cross, { depth: height, bevelEnabled: false, curveSegments: 34 });
-    const item = mesh(geo, material, 0, y + height / 2, 0, surface);
+    const geo = new T.ExtrudeGeometry(cross, {
+      depth: height, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 1, curveSegments: 40,
+    });
+    const item = mesh(geo, [steel, material], 0, y + height / 2, 0, surface);
     item.rotation.x = Math.PI / 2;
     return item;
   }
 
-  box(2.94, 0.15, 2.26, darkSteel, 0, 0.075, 0);
-  box(2.72, 0.13, 2.04, caseMetal, 0, 0.20, 0);
+  box(2.94, 0.12, 2.26, darkSteel, 0, 0.061, 0);
+  box(2.84, 0.032, 2.16, rim, 0, 0.136, 0);
+  box(2.72, 0.13, 2.04, caseMetal, 0, 0.21, 0);
   for (const x of [-1.23, 1.23]) {
-    for (const z of [-0.86, 0.86]) cylinder(0.096, 0.075, rim, x, 0.29, z, root, 6);
+    for (const z of [-0.86, 0.86]) {
+      cylinder(0.123, 0.027, darkSteel, x, 0.286, z);
+      cylinder(0.088, 0.061, steel, x, 0.318, z, root, 6);
+    }
   }
   for (const z of [-0.63, 0.63]) {
     box(1.38, 0.23, 0.31, caseMetal, 0, 0.37, z);
@@ -65,13 +77,20 @@ export function makeEngine(T) {
   // The missing sector exposes the piston, valves and chamber from the front.
   const start = 2.64;
   const span = 4.14;
-  section(0.86, 0.672, 2.54, 2.89, caseMetal, start, span);
-  for (const y of [1.73, 1.95, 2.23, 2.51, 2.79, 3.07, 3.35, 3.63, 3.91]) {
-    section(0.997, 0.856, 0.061, y, rim, start, span);
+  section(0.862, 0.645, 2.51, 2.89, caseMetal, start, span);
+  for (let i = 0; i < 13; i++) {
+    const y = 1.74 + i * 0.184;
+    const radius = 1.041 - (i < 2 ? (2 - i) * 0.045 : 0);
+    section(radius, 0.838, 0.045, y, rim, start, span, 0.006);
   }
-  section(1.045, 0.639, 0.34, 4.29, caseMetal, start, span);
-  section(1.09, 0.641, 0.075, 4.47, rim, start, span);
-  box(1.62, 0.13, 0.42, caseMetal, 0, 4.50, -0.32, surface);
+  section(1.04, 0.641, 0.037, 4.14, gasket, start, span, 0.004);
+  section(1.075, 0.639, 0.29, 4.31, caseMetal, start, span, 0.021);
+  section(1.10, 0.641, 0.056, 4.47, rim, start, span);
+  box(1.66, 0.11, 0.36, caseMetal, 0, 4.50, -0.32, surface);
+  for (const x of [-0.81, 0.81]) {
+    cylinder(0.105, 0.065, steel, x, 4.55, -0.45, surface, 6);
+    cylinder(0.098, 0.034, darkSteel, x, 4.51, -0.45, surface, 22);
+  }
 
   const crank = new T.Group();
   crank.position.y = shaftY;
@@ -84,33 +103,53 @@ export function makeEngine(T) {
   }
   disc(0.113, 0.80, gold, 0, radius, 0, crank);
   const flywheelZ = 0.96;
-  disc(0.811, 0.12, darkSteel, 0, 0, flywheelZ, crank);
-  ring(0.699, 0.06, rim, 0, 0, flywheelZ + 0.07, crank);
-  disc(0.236, 0.17, steel, 0, 0, flywheelZ + 0.07, crank);
-  for (let i = 0; i < 24; i++) {
-    const a = i * 2 * Math.PI / 24;
-    const tooth = box(0.087, 0.122, 0.132, rim, Math.sin(a) * 0.80, Math.cos(a) * 0.80, flywheelZ, crank);
+  const plate = turned([[0,-0.076],[0.69,-0.076],[0.786,-0.058],[0.786,0.053],
+    [0.746,0.071],[0.66,0.071],[0.641,0.039],[0.239,0.039],[0.224,0.113],[0,0.113]],
+  darkSteel, 0, 0, flywheelZ, crank);
+  plate.rotation.x = Math.PI / 2;
+  ring(0.696, 0.034, steel, 0, 0, flywheelZ + 0.071, crank);
+  ring(0.664, 0.009, rim, 0, 0, flywheelZ + 0.085, crank);
+  disc(0.158, 0.098, steel, 0, 0, flywheelZ + 0.117, crank, 8);
+  disc(0.073, 0.012, darkSteel, 0, 0, flywheelZ + 0.17, crank, 6);
+  for (let i = 0; i < 38; i++) {
+    const a = i * 2 * Math.PI / 38;
+    const tooth = box(0.056, 0.084, 0.116, rim, Math.sin(a) * 0.795, Math.cos(a) * 0.795, flywheelZ, crank);
     tooth.rotation.z = -a;
   }
-  for (let i = 0; i < 5; i++) {
-    const a = i * 2 * Math.PI / 5;
-    disc(0.068, 0.02, rim, Math.sin(a) * 0.51, Math.cos(a) * 0.51, flywheelZ + 0.066, crank, 10);
+  for (let i = 0; i < 6; i++) {
+    const a = i * 2 * Math.PI / 6;
+    const x = Math.sin(a) * 0.492;
+    const y = Math.cos(a) * 0.492;
+    ring(0.092, 0.014, rim, x, y, flywheelZ + 0.051, crank);
+    disc(0.075, 0.016, recess, x, y, flywheelZ + 0.044, crank, 24);
   }
   disc(0.077, 0.025, gold, 0, 0.69, flywheelZ + 0.10, crank, 12);
 
   const rod = new T.Group();
   root.add(rod);
-  box(0.207, rodLength - 0.29, 0.18, steel, 0, rodLength / 2, 0, rod);
-  box(0.079, rodLength - 0.42, 0.027, darkSteel, 0, rodLength / 2, 0.102, rod);
-  disc(0.226, 0.22, steel, 0, 0, 0, rod);
-  disc(0.153, 0.22, steel, 0, rodLength, 0, rod);
-  disc(0.112, 0.03, darkSteel, 0, 0, 0.122, rod);
+  const rodFace = new T.Shape();
+  rodFace.moveTo(-0.174, 0.08);
+  rodFace.lineTo(0.174, 0.08);
+  rodFace.quadraticCurveTo(0.091, rodLength * 0.61, 0.116, rodLength - 0.075);
+  rodFace.lineTo(-0.116, rodLength - 0.075);
+  rodFace.quadraticCurveTo(-0.091, rodLength * 0.61, -0.174, 0.08);
+  mesh(new T.ExtrudeGeometry(rodFace, {depth:0.14,bevelEnabled:true,bevelSize:0.025,bevelThickness:0.019,bevelSegments:2}),
+    steel, 0, 0, -0.07, rod);
+  box(0.075, rodLength - 0.42, 0.025, darkSteel, 0, rodLength / 2, 0.088, rod);
+  disc(0.226, 0.205, steel, 0, 0, 0, rod);
+  disc(0.153, 0.205, steel, 0, rodLength, 0, rod);
+  ring(0.133, 0.025, gold, 0, 0, 0.117, rod);
+  disc(0.09, 0.032, darkSteel, 0, 0, 0.128, rod, 10);
 
   const piston = new T.Group();
   root.add(piston);
-  cylinder(0.60, 0.58, gold, 0, 0.18, 0, piston);
-  cylinder(0.613, 0.08, gold, 0, 0.44, 0, piston);
-  for (const y of [0.27, 0.34, 0.405]) cylinder(0.608, 0.026, darkSteel, 0, y, 0, piston);
+  turned([[0,-0.13],[0.53,-0.13],[0.592,-0.081],[0.599,0.21],[0.607,0.244],
+    [0.607,0.452],[0.576,0.48],[0,0.48]], gold, 0, 0, 0, piston);
+  for (const y of [0.285, 0.342, 0.399]) {
+    turned([[0.605,y-0.01],[0.613,y-0.01],[0.613,y+0.01],[0.605,y+0.01]], darkSteel, 0, 0, 0, piston);
+  }
+  const crownRing = ring(0.509, 0.013, gold, 0, 0.481, 0, piston);
+  crownRing.rotation.x = Math.PI / 2;
   disc(0.122, 0.04, darkSteel, 0, 0, 0.60, piston);
   disc(0.077, 0.05, steel, 0, 0, 0.624, piston);
 
@@ -121,13 +160,21 @@ export function makeEngine(T) {
     cylinder(0.172, 0.065, material, 0, 0, 0, item);
     cylinder(0.048, 0.59, material, 0, 0.29, 0, item, 18);
     cylinder(0.121, 0.072, material, 0, 0.60, 0, item, 24);
+    const coil = new T.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => {
+      const a = i * Math.PI / 6;
+      return new T.Vector3(Math.cos(a) * 0.091, 0.36 + i * 0.0045, Math.sin(a) * 0.091);
+    }));
+    mesh(new T.TubeGeometry(coil, 48, 0.012, 6, false), steel, 0, 0, 0, item);
     const port = cylinder(0.118, 0.51, material, Math.sign(x) * 0.83, 4.31, -0.055, root, 22);
     port.rotation.z = Math.PI / 2;
+    const flange = cylinder(0.166, 0.058, material, Math.sign(x)*1.07, 4.31, -0.055, root, 26);
+    flange.rotation.z = Math.PI / 2;
     return item;
   }
   const intake = valve(-0.385, intakeMat);
   const exhaust = valve(0.385, exhaustMat);
   cylinder(0.085, 0.28, ceramic, 0, 4.48, 0.10);
+  for (const y of [4.48, 4.52, 4.56]) cylinder(0.095, 0.017, ceramic, 0, y, 0.10);
   cylinder(0.117, 0.071, steel, 0, 4.32, 0.10, root, 6);
   cylinder(0.049, 0.18, steel, 0, 4.213, 0.10);
   const spark = mesh(new T.IcosahedronGeometry(0.16, 0), glow, 0, 4.115, 0.10);
@@ -163,4 +210,30 @@ export function makeEngine(T) {
 
   setAngle(90);
   return { root, setAngle, showShell(visible) { surface.visible = visible; } };
+}
+
+export function makeStudioEnvironment(T, renderer) {
+  const studio = new T.Scene();
+  studio.background = new T.Color(0x6d7978);
+  const panels = [
+    { size: [10, 7], position: [-4, 6, 6], tone: [2.4, 2.24, 1.99] },
+    { size: [2, 8], position: [5, 4, 4], tone: [1.71, 2.02, 2.16] },
+    { size: [9, 3], position: [0, 7, -5], tone: [2.0, 2.2, 2.1] },
+  ];
+  for (const { size, position, tone } of panels) {
+    const panel = new T.Mesh(new T.PlaneGeometry(...size), new T.MeshBasicMaterial({
+      color: new T.Color(...tone), side: T.DoubleSide,
+    }));
+    panel.position.set(...position);
+    panel.lookAt(0, 1.9, 0);
+    studio.add(panel);
+  }
+  const generator = new T.PMREMGenerator(renderer);
+  const environment = generator.fromScene(studio, 0.035);
+  generator.dispose();
+  for (const panel of studio.children) {
+    panel.geometry.dispose();
+    panel.material.dispose();
+  }
+  return environment;
 }
