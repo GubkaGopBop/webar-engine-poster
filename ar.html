@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d26">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ar.css">
+  <title>AR-камера — Двигатель в разрезе</title>
+</head>
+<body class="ar-body">
+  <header class="ar-top">
+    <a class="button secondary" href="./">Закрыть камеру</a>
+    <a class="button secondary" href="poster.html">Плакат A4</a>
+  </header>
+  <div id="target-guide" aria-hidden="true"><span></span></div>
+  <main class="ar-hud">
+    <div id="tracking-status" role="status" data-state="loading">Запуск камеры…</div>
+    <div id="camera-error" hidden>
+      <p>Проверьте, есть ли камера и разрешён ли доступ к ней для этого сайта. Закройте другие приложения, которые её используют, и повторите запуск.</p>
+      <button id="restart" class="button secondary" type="button">Повторить запуск</button>
+    </div>
+    <div id="ar-controls" hidden>
+      <div id="phase-card" class="ar-phase">
+        <h1 id="phase-name">Впуск</h1>
+        <p id="phase-text"></p>
+      </div>
+      <div class="ar-actions">
+        <div class="phase-grid ar-phase-buttons" role="group" aria-label="Выбор такта">
+          <button type="button" data-phase="0" style="--key:#67e4e6" aria-pressed="true">Впуск</button>
+          <button type="button" data-phase="1" style="--key:#ffe28b" aria-pressed="false">Сжатие</button>
+          <button type="button" data-phase="2" style="--key:#ff9b72" aria-pressed="false">Рабочий ход</button>
+          <button type="button" data-phase="3" style="--key:#b8a4ff" aria-pressed="false">Выпуск</button>
+        </div>
+        <button id="play" class="button secondary" type="button" aria-pressed="false">Воспроизвести</button>
+      </div>
+    </div>
+  </main>
+  <template id="ar-scene">
+    <a-scene
+      embedded
+      arjs="sourceType: webcam; sourceWidth: 640; sourceHeight: 480; displayWidth: 640; displayHeight: 480; canvasWidth: 640; canvasHeight: 480; maxDetectionRate: 30; cameraParametersUrl: ./camera_para.dat; debugUIEnabled: false;"
+      renderer="alpha: true; antialias: true; colorManagement: true"
+      loading-screen="enabled: false" vr-mode-ui="enabled: false" xr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false" keyboard-shortcuts="enterVR: false; exitVR: false">
+      <a-entity light="type: hemisphere; color: #e2fbff; groundColor: #53606d; intensity: 1.45"></a-entity>
+      <a-entity light="type: directional; color: #ffe4c1; intensity: 1.1" position="-3 5 4"></a-entity>
+      <a-marker id="hiro-target" type="pattern" url="./patt.hiro" emitevents="true"
+        smooth="true" smoothCount="5" smoothTolerance="0.015" smoothThreshold="2"
+        engine-overlay>
+      </a-marker>
+      <a-entity camera look-controls="enabled: false" wasd-controls="enabled: false"></a-entity>
+    </a-scene>
+  </template>
+  <script type="module" src="ar.js"></script>
+</body>
+</html>
