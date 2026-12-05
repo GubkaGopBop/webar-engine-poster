@@ -3,85 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Учебный WebAR-плакат с интерактивным разрезом четырёхтактного двигателя.">
-  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="Одноцилиндровый бензиновый двигатель в разрезе. Четыре такта в 3D и на плакате с дополненной реальностью.">
+  <meta name="theme-color" content="#f6f5f1">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <title>Двигатель в разрезе — WebAR-плакат</title>
+  <title>Четырёхтактный двигатель в разрезе</title>
 </head>
 <body>
-  <header class="site-header">
-    <div class="page-width header-inner">
-      <a class="brand" href="./" aria-label="Двигатель в разрезе, главная"><span class="brand-mark" aria-hidden="true"></span> Двигатель в разрезе</a>
-      <nav aria-label="Навигация"><a href="#model">3D-модель</a><a href="poster.html">Плакат A4</a></nav>
-    </div>
-  </header>
   <main class="page-width">
-    <section class="intro" aria-labelledby="main-title">
+    <header class="intro">
       <div>
-        <p class="eyebrow">Учебный WebAR-плакат</p>
-        <h1 id="main-title">Четырёхтактный<br>двигатель</h1>
+        <h1>Четырёхтактный двигатель</h1>
+        <p>Учебная модель одноцилиндрового бензинового двигателя с искровым зажиганием.</p>
       </div>
-      <div class="intro-actions">
-        <p>Рассмотрите механизм в разрезе и проследите, как движутся поршень, шатун и клапаны.</p>
-        <a class="button primary camera-button" href="ar.html">Включить AR-камеру</a>
-      </div>
-    </section>
+      <nav aria-label="Плакат и камера">
+        <a class="button secondary" href="poster.html">Плакат A4</a>
+        <a class="button primary camera-button" href="ar.html">Открыть AR-камеру</a>
+      </nav>
+    </header>
 
-    <section class="workspace" id="model" aria-label="Интерактивная модель двигателя">
-      <div class="stage" id="stage">
-        <header class="stage-top">
-          <strong>Интерактивный разрез</strong>
+    <section class="workspace" id="model" aria-label="Двигатель в разрезе">
+      <figure class="viewer">
+        <div class="stage" id="stage">
+          <p id="viewer-message" class="viewer-message" role="status">Загрузка модели…</p>
+        </div>
+        <figcaption class="view-tools">
           <div class="view-actions">
             <button class="ghost" id="front-view" type="button" disabled>Вид спереди</button>
             <button class="ghost" id="reset-view" type="button" disabled>Сброс ракурса</button>
           </div>
-        </header>
-        <p id="viewer-message" class="viewer-message" role="status">Загрузка 3D-модели…</p>
-        <span class="stage-hint">Перетаскивание — поворот · Прокрутка или щипок — масштаб</span>
-      </div>
+          <span class="stage-hint">Тяните, чтобы повернуть модель. Масштаб меняйте колёсиком или двумя пальцами.</span>
+        </figcaption>
+      </figure>
+
       <aside class="panel" aria-labelledby="cycle-title">
-        <header class="cycle-header"><h2 id="cycle-title">Рабочий цикл</h2><span>2 оборота</span></header>
+        <h2 id="cycle-title">Рабочий цикл</h2>
         <div class="phase-grid" role="group" aria-label="Выбор такта">
           <button type="button" data-phase="0" aria-pressed="true" style="--key:#67e4e6">Впуск<span>0–180°</span></button>
           <button type="button" data-phase="1" aria-pressed="false" style="--key:#ffe28b">Сжатие<span>180–360°</span></button>
           <button type="button" data-phase="2" aria-pressed="false" style="--key:#ff9b72">Рабочий ход<span>360–540°</span></button>
           <button type="button" data-phase="3" aria-pressed="false" style="--key:#b8a4ff">Выпуск<span>540–720°</span></button>
         </div>
-        <div id="phase-card" class="phase-card">
-          <h3 id="phase-name">Впуск</h3>
-          <p id="phase-text">Через открытый впускной клапан в цилиндр поступает топливовоздушная смесь.</p>
-          <div class="mechanics"><span id="piston-state">Поршень опускается</span><span id="valve-state">Впуск открыт · выпуск закрыт</span></div>
-        </div>
+        <p id="phase-text" class="phase-description">Поршень опускается. Через открытый впускной клапан в цилиндр поступает смесь бензина и воздуха. Выпускной клапан закрыт.</p>
         <div class="timeline">
-          <label for="angle">Угол коленвала</label><output id="angle-value" for="angle">90° / 720°</output>
+          <label for="angle">Угол поворота коленвала</label><output id="angle-value" for="angle">90°</output>
           <input id="angle" min="0" max="719" value="90" type="range">
         </div>
         <div class="playback">
-          <button class="button secondary" id="play" type="button" aria-pressed="false">Воспроизвести</button>
+          <button class="button primary" id="play" type="button" aria-pressed="false">Воспроизвести</button>
           <label class="speed-label" for="speed">Скорость
             <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
           </label>
         </div>
-        <label class="shell-setting"><input id="shell" type="checkbox" checked> Показывать корпус в разрезе</label>
+        <label class="shell-setting"><input id="shell" type="checkbox" checked> Показать корпус</label>
       </aside>
     </section>
 
     <section class="print-info" aria-labelledby="how-title">
+      <img src="piston-marker.png" alt="Метка с рисунком поршня" width="88" height="88" loading="lazy">
       <div>
-        <p class="eyebrow">Работа с плакатом</p>
-        <h2 id="how-title">От плаката к механизму</h2>
-        <ol>
-          <li>Распечатайте плакат или откройте его на другом экране.</li>
-          <li>На телефоне откройте WebAR по QR-коду и разрешите доступ к камере.</li>
-          <li>Наведите камеру на квадрат с поршнем. Держите в кадре его чёрную рамку целиком.</li>
-        </ol>
-        <a class="button secondary" href="poster.html">Открыть плакат A4</a>
+        <h2 id="how-title">Как увидеть двигатель на плакате</h2>
+        <p><a href="poster.html">Откройте плакат</a> на другом экране или распечатайте его. Отсканируйте QR-код телефоном и разрешите доступ к камере. Наведите её на рисунок поршня так, чтобы чёрная рамка целиком попала в кадр.</p>
       </div>
-      <img class="marker-preview" src="piston-marker.png" alt="Метка с поршнем с чёрной рамкой для распознавания в AR" width="160" height="160" loading="lazy">
     </section>
   </main>
-  <footer class="page-width site-footer"><span>Учебная модель. Цвет газа и фазы клапанов показаны условно.</span><a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a></footer>
+  <footer class="page-width site-footer"><span>Цвет газа и фазы клапанов показаны условно.</span><a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a></footer>
   <script type="importmap">{"imports":{"three":"./three-0.164.1.module.js"}}</script>
   <script type="module" src="viewer.js"></script>
 </body>

@@ -4,10 +4,9 @@ body { margin: 0; }
 .print-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px; }
 .print-toolbar a, .print-toolbar button { display: block; font: inherit; text-decoration: none; padding: 8px 13px; background: #863722; color: #fffaf3; border: 0; border-radius: 6px; cursor: pointer; }
 .sheet { width: min(210mm, 100%); background: white; margin: 0 auto 15px; padding: 12mm; }
-.poster-title { border-top: 6px solid #9c412a; padding: 3mm 0 4.5mm; border-bottom: 1px solid #b5a99b; }
-.poster-title p { margin: 0 0 4px; color: #863722; text-transform: uppercase; font-weight: 750; letter-spacing: .12em; font-size: .79rem; }
+.poster-title { padding: 3mm 0 4.5mm; border-bottom: 1px solid #b5a99b; }
 h1 { margin: 0; font-size: clamp(2.3rem, 8.6vw, 4.15rem); line-height: .96; letter-spacing: -.05em; }
-.poster-title div { color: #5c5b50; margin-top: 8px; font-size: .96rem; }
+.poster-title div { color: #525a54; margin-top: 8px; font-size: .98rem; line-height: 1.4; }
 h2 { font-size: 1.25rem; line-height: 1.15; margin: 0; }
 .poster-cycle { display: grid; grid-template-columns: minmax(0, 1fr) .94fr; gap: 4mm; align-items: center; padding: 5mm 0; border-bottom: 1px solid #b5a99b; }
 .poster-cycle ol { list-style: none; padding: 0; margin: 9px 0 0; display: grid; gap: 6px; counter-reset: steps; }

@@ -15,16 +15,12 @@ export function connectControls(renderAngle, { initialPlay = false, onShellChang
     const frame = cycleAt(angle);
     if (frame.index !== lastPhase) {
       const phase = phases[frame.index];
-      $('phase-name').textContent = phase.name;
       $('phase-text').textContent = phase.text;
-      $('phase-card').style.setProperty('--phase-color', phase.color);
-      if ($('piston-state')) $('piston-state').textContent = phase.move;
-      if ($('valve-state')) $('valve-state').textContent = phase.valves;
       phaseButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === frame.index)));
       lastPhase = frame.index;
     }
     if (angleInput) angleInput.value = String(Math.floor(frame.wrapped));
-    if (angleLabel) angleLabel.textContent = Math.floor(frame.wrapped) + '° / 720°';
+    if (angleLabel) angleLabel.textContent = Math.floor(frame.wrapped) + '°';
     renderAngle(frame.wrapped);
   }
 

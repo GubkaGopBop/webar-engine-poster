@@ -95,7 +95,7 @@ try {
   message.hidden = true;
   renderer.domElement.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
-    message.textContent = 'Графический контекст потерян. Если модель не восстановится, обновите страницу.';
+    message.textContent = 'Отображение модели прервалось. Если она не появится снова, обновите страницу.';
     message.hidden = false;
   });
   renderer.domElement.addEventListener('webglcontextrestored', () => { message.hidden = true; });

@@ -7,12 +7,12 @@ html:has(.ar-body) { overflow: hidden; }
 #tracking-status[data-state="found"] { color: #8eebc8; }
 #tracking-status[data-state="error"] { color: #ffc0a6; }
 .ar-hud p { margin: 4px 0 7px; color: #dce2d7; line-height: 1.37; font-size: .89rem; }
-.ar-phase h1 { margin-top: 6px; color: var(--phase-color); font-size: 1.18rem; font-weight: 700; letter-spacing: 0; }
+#camera-error .button { margin-top: 8px; }
 .ar-actions { display: flex; align-items: stretch; gap: 7px; }
 .ar-phase-buttons { flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .ar-phase-buttons button { min-height: 42px; align-items: center; text-align: center; padding: 4px; }
 .ar-phase-buttons button { border-color: #68746d; color: #f9f0e2; background: #33423e; }
-.ar-phase-buttons button[aria-pressed="true"] { border-color: var(--key); color: var(--key); background: #3a4b45; }
+.ar-phase-buttons button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--key); border-color: var(--key); color: var(--key); background: #3a4b45; }
 #target-guide { position: fixed; z-index: 10; inset: 0; pointer-events: none; display: grid; place-items: center; }
 #target-guide span { display: block; width: min(49vw, 245px); aspect-ratio: 1; border: 2px dashed #e2fcffcf; border-radius: 12px; box-shadow: 0 0 0 1px #162c37a0; }
 #arjs-video { pointer-events: none; z-index: 0 !important; }

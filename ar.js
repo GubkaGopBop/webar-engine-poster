@@ -52,7 +52,7 @@ window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
 });
 window.addEventListener('camera-error', () => {
-  fail('Не удалось открыть камеру.');
+  fail('Не удалось открыть камеру. Разрешите сайту доступ к ней и закройте приложения, которые её используют.');
 });
 window.addEventListener('arjs-video-loaded', (event) => {
   liveVideo = event.detail?.component ?? document.getElementById('arjs-video');
@@ -61,15 +61,19 @@ window.addEventListener('arjs-video-loaded', (event) => {
     return;
   }
   clearTimeout(watch);
-  state('searching', 'Наведите камеру на квадрат с поршнем. Для вида сбоку наклоните телефон.');
+  state('searching', 'Наведите камеру на поршень. Чёрная рамка должна целиком попасть в кадр.');
   liveVideo?.srcObject?.getVideoTracks().forEach((track) => track.addEventListener('ended', () => {
-    if (!closing) fail('Видеопоток остановлен.');
+    if (!closing) fail('Камера отключилась.');
   }, { once: true }));
 });
 
 async function start() {
-  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-    fail('Для камеры нужен браузер с доступом к HTTPS.');
+  if (!window.isSecureContext) {
+    fail('Откройте страницу по HTTPS, чтобы включить камеру.');
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    fail('Этот браузер не даёт сайту доступ к камере. Откройте страницу в другом браузере.');
     return;
   }
   try {
@@ -106,6 +110,7 @@ async function start() {
         });
         this.el.addEventListener('markerLost', () => {
           found = false;
+          controls.hidden = true;
           state('searching', 'Метка потеряна. Верните её в кадр целиком.');
         });
       },
@@ -116,12 +121,12 @@ async function start() {
     if (closing) return;
     watch = setTimeout(() => {
       if (status.dataset.state === 'loading') {
-        status.textContent = 'Ожидание камеры. Проверьте запрос разрешения в браузере.';
+        status.textContent = 'Разрешите браузеру включить камеру.';
       }
     }, 8500);
     document.body.prepend(document.getElementById('ar-scene').content.cloneNode(true));
   } catch (error) {
-    fail('Не удалось загрузить компоненты AR.');
+    fail('Не удалось загрузить AR. Проверьте соединение и попробуйте ещё раз.');
     stopCamera();
     console.error(error);
   }

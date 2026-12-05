@@ -14,18 +14,14 @@
     <a class="button secondary" href="./">Закрыть камеру</a>
     <a class="button secondary" href="poster.html">Плакат A4</a>
   </header>
-  <div id="target-guide" aria-hidden="true"><span></span></div>
+  <div id="target-guide" hidden aria-hidden="true"><span></span></div>
   <main class="ar-hud">
     <div id="tracking-status" role="status" data-state="loading">Запуск камеры…</div>
     <div id="camera-error" hidden>
-      <p>Проверьте, есть ли камера и разрешён ли доступ к ней для этого сайта. Закройте другие приложения, которые её используют, и повторите запуск.</p>
       <button id="restart" class="button secondary" type="button">Повторить запуск</button>
     </div>
     <div id="ar-controls" hidden>
-      <div id="phase-card" class="ar-phase">
-        <h1 id="phase-name">Впуск</h1>
-        <p id="phase-text"></p>
-      </div>
+      <p id="phase-text"></p>
       <div class="ar-actions">
         <div class="phase-grid ar-phase-buttons" role="group" aria-label="Выбор такта">
           <button type="button" data-phase="0" style="--key:#67e4e6" aria-pressed="true">Впуск</button>
