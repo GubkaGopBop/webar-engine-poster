@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101d26">
+  <meta name="theme-color" content="#17191c">
+  <meta name="description" content="Камера показывает двигатель над меткой на плакате. Выберите такт, чтобы рассмотреть положение деталей.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ar.css">
-  <title>AR-камера — Двигатель в разрезе</title>
+  <title>AR-камера</title>
 </head>
 <body class="ar-body">
   <header class="ar-top">
@@ -24,10 +25,10 @@
       <p id="phase-text"></p>
       <div class="ar-actions">
         <div class="phase-grid ar-phase-buttons" role="group" aria-label="Выбор такта">
-          <button type="button" data-phase="0" style="--key:#67e4e6" aria-pressed="true">Впуск</button>
-          <button type="button" data-phase="1" style="--key:#ffe28b" aria-pressed="false">Сжатие</button>
-          <button type="button" data-phase="2" style="--key:#ff9b72" aria-pressed="false">Рабочий ход</button>
-          <button type="button" data-phase="3" style="--key:#b8a4ff" aria-pressed="false">Выпуск</button>
+          <button type="button" data-phase="0" aria-pressed="true">Впуск</button>
+          <button type="button" data-phase="1" aria-pressed="false">Сжатие</button>
+          <button type="button" data-phase="2" aria-pressed="false">Рабочий ход</button>
+          <button type="button" data-phase="3" aria-pressed="false">Выпуск</button>
         </div>
         <button id="play" class="button secondary" type="button" aria-pressed="false">Воспроизвести</button>
       </div>

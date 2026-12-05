@@ -1,39 +1,54 @@
-:root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #242927; background: #ece5da; }
+/* Hallmark · Console · a white A4 sheet on the graphite workbench */
+@import url("./tokens.css");
+:root { --print-sheet: white; --print-ink: #1b2024; --print-mark: #604400; --print-muted: #41494e; --print-line: #b6bec2; font-family: var(--font-body); background: var(--color-paper); }
+html, body { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+h1,h2 { min-width: 0; overflow-wrap: break-word; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.print-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px; }
-.print-toolbar a, .print-toolbar button { display: block; font: inherit; text-decoration: none; padding: 8px 13px; background: #863722; color: #fffaf3; border: 0; border-radius: 6px; cursor: pointer; }
-.sheet { width: min(210mm, 100%); background: white; margin: 0 auto 15px; padding: 12mm; }
-.poster-title { padding: 3mm 0 4.5mm; border-bottom: 1px solid #b5a99b; }
-h1 { margin: 0; font-size: clamp(2.3rem, 8.6vw, 4.15rem); line-height: .96; letter-spacing: -.05em; }
-.poster-title div { color: #525a54; margin-top: 8px; font-size: .98rem; line-height: 1.4; }
+.print-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); padding: var(--space-sm); }
+.print-toolbar a, .print-toolbar button { display: block; min-height: 44px; font: inherit; text-decoration: none; padding: var(--space-xs) var(--space-sm); background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule-2); border-radius: 6px; cursor: pointer; }
+.sheet { width: min(210mm, 100%); background: var(--print-sheet); color: var(--print-ink); margin: 0 auto var(--space-md); padding: 12mm; }
+.poster-title { padding: 3mm 0 4.5mm; border-bottom: 1px solid var(--print-line); }
+h1 { margin: 0; font-weight: 500; font-size: clamp(2.5rem, 8vw, 3.8rem); line-height: .96; letter-spacing: -.05em; }
+.poster-title div { color: var(--print-muted); margin-top: var(--space-xs); font-size: .98rem; line-height: 1.4; }
 h2 { font-size: 1.25rem; line-height: 1.15; margin: 0; }
-.poster-cycle { display: grid; grid-template-columns: minmax(0, 1fr) .94fr; gap: 4mm; align-items: center; padding: 5mm 0; border-bottom: 1px solid #b5a99b; }
-.poster-cycle ol { list-style: none; padding: 0; margin: 9px 0 0; display: grid; gap: 6px; counter-reset: steps; }
-.poster-cycle li { counter-increment: steps; display: grid; grid-template-columns: 19px 1fr; gap: 1px 5px; font-size: .9rem; }
-.poster-cycle li::before { content: counter(steps) "."; grid-row: span 2; color: #863722; font-weight: 750; }
+.poster-cycle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: 4mm; align-items: center; padding: 5mm 0; border-bottom: 1px solid var(--print-line); }
+.poster-cycle ol { list-style: none; padding: 0; margin: var(--space-xs) 0 0; display: grid; gap: var(--space-2xs); counter-reset: steps; }
+.poster-cycle li { counter-increment: steps; display: grid; grid-template-columns: 19px minmax(0,1fr); gap: var(--space-3xs) var(--space-2xs); font-size: .9rem; }
+.poster-cycle li::before { content: counter(steps) "."; grid-row: span 2; color: var(--print-mark); font-weight: 600; }
 .poster-cycle li span { grid-column: 2; }
 .poster-cycle img { width: 100%; height: auto; border-radius: 7px; }
-.poster-scan { display: grid; grid-template-columns: 1.03fr 1fr; align-items: center; gap: 4mm; padding: 5mm 0; }
+.poster-scan { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); align-items: center; gap: 4mm; padding: 5mm 0; }
 .marker-box { text-align: center; align-self: start; }
 .marker-box img { width: min(84mm, 100%); height: auto; }
-.marker-box p { margin: 2px 0 0; font-size: .85rem; font-weight: 720; }
-.scan-steps ol { margin: 7px 0 4px; padding-left: 18px; font-size: .88rem; line-height: 1.37; }
-.scan-steps li { padding-bottom: 4px; }
+.marker-box p { margin: var(--space-3xs) 0 0; font-size: .85rem; font-weight: 500; }
+.scan-steps ol { margin: var(--space-xs) 0 var(--space-2xs); padding-left: var(--space-md); font-size: .88rem; line-height: 1.37; }
+.scan-steps li { padding-bottom: var(--space-2xs); }
 .qr-link { display: inline-block; }
 .qr-link img { display: block; width: min(35mm, 100%); height: auto; }
-footer { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid #b5a99b; padding-top: 3mm; color: #5c5b50; font-size: .72rem; }
+.print-toolbar button { background: var(--color-accent); color: var(--color-accent-ink); }
+.print-toolbar :is(a,button):hover { border-color: var(--color-ink); }
+footer { display: flex; gap: var(--space-sm); align-items: baseline; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--print-line); padding-top: 3mm; color: var(--print-muted); font-size: .72rem; }
 footer a { color: inherit; overflow-wrap: anywhere; }
 @media screen and (max-width: 550px) {
-  .sheet { padding: 17px; }
-  .poster-cycle { grid-template-columns: 1fr; }
+  .sheet { padding: var(--space-md); }
+  .poster-cycle { grid-template-columns: minmax(0,1fr); }
   .poster-cycle img { width: min(100%, 300px); justify-self: center; }
-  .poster-scan { grid-template-columns: 1fr; }
+  .poster-scan { grid-template-columns: minmax(0,1fr); }
   .marker-box { order: 2; }
 }
 @page { size: A4 portrait; margin: 0; }
 @media print {
-  :root { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root { background: var(--print-sheet); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .print-toolbar { display: none; }
   .sheet { width: 210mm; margin: 0; }
 }
+
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+h1,h2 { text-wrap: balance; }
+.print-toolbar :is(button,a):active { border-color: var(--color-accent); }
+.print-toolbar button:disabled { background: var(--color-paper-2); color: var(--color-muted); cursor: default; }
+
+.sheet :focus-visible { outline-color: var(--print-mark); }

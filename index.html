@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Одноцилиндровый бензиновый двигатель в разрезе. Четыре такта в 3D и на плакате с дополненной реальностью.">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="theme-color" content="#17191c">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <title>Четырёхтактный двигатель в разрезе</title>
+  <title>Рабочий цикл</title>
 </head>
 <body>
   <main class="page-width">
     <header class="intro">
       <div>
-        <h1>Четырёхтактный двигатель</h1>
+        <h1>Рабочий цикл</h1>
         <p>Учебная модель одноцилиндрового бензинового двигателя с искровым зажиганием.</p>
       </div>
       <nav aria-label="Плакат и камера">
@@ -26,25 +26,29 @@
       <figure class="viewer">
         <div class="stage" id="stage">
           <p id="viewer-message" class="viewer-message" role="status">Загрузка модели…</p>
+          <noscript><img class="static-model" src="model-preview.png" alt="Разрез двигателя"><p>Включите JavaScript для управления моделью.</p></noscript>
         </div>
         <figcaption class="view-tools">
           <div class="view-actions">
             <button class="ghost" id="front-view" type="button" disabled>Вид спереди</button>
             <button class="ghost" id="reset-view" type="button" disabled>Сброс ракурса</button>
           </div>
+        <label class="shell-setting"><input id="shell" type="checkbox" checked> Показать корпус</label>
           <span class="stage-hint">Тяните, чтобы повернуть модель. Масштаб меняйте колёсиком или двумя пальцами.</span>
         </figcaption>
       </figure>
 
       <aside class="panel" aria-labelledby="cycle-title">
-        <h2 id="cycle-title">Рабочий цикл</h2>
+        <h2 id="cycle-title">Такты двигателя</h2>
         <div class="phase-grid" role="group" aria-label="Выбор такта">
-          <button type="button" data-phase="0" aria-pressed="true" style="--key:#67e4e6">Впуск<span>0–180°</span></button>
-          <button type="button" data-phase="1" aria-pressed="false" style="--key:#ffe28b">Сжатие<span>180–360°</span></button>
-          <button type="button" data-phase="2" aria-pressed="false" style="--key:#ff9b72">Рабочий ход<span>360–540°</span></button>
-          <button type="button" data-phase="3" aria-pressed="false" style="--key:#b8a4ff">Выпуск<span>540–720°</span></button>
+          <button type="button" data-phase="0" aria-pressed="true">Впуск<span>от 0 до 180°</span></button>
+          <button type="button" data-phase="1" aria-pressed="false">Сжатие<span>от 180 до 360°</span></button>
+          <button type="button" data-phase="2" aria-pressed="false">Рабочий ход<span>от 360 до 540°</span></button>
+          <button type="button" data-phase="3" aria-pressed="false">Выпуск<span>от 540 до 720°</span></button>
         </div>
         <p id="phase-text" class="phase-description">Поршень опускается. Через открытый впускной клапан в цилиндр поступает смесь бензина и воздуха. Выпускной клапан закрыт.</p>
+      </aside>
+      <div class="drive-controls">
         <div class="timeline">
           <label for="angle">Угол поворота коленвала</label><output id="angle-value" for="angle">90°</output>
           <input id="angle" min="0" max="719" value="90" type="range">
@@ -55,8 +59,7 @@
             <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
           </label>
         </div>
-        <label class="shell-setting"><input id="shell" type="checkbox" checked> Показать корпус</label>
-      </aside>
+      </div>
     </section>
 
     <section class="print-info" aria-labelledby="how-title">

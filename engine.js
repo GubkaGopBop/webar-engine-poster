@@ -98,7 +98,8 @@ export function makeEngine(T) {
   disc(0.151, 2.15, steel, 0, 0, 0, crank);
   for (const z of [-0.35, 0.35]) {
     disc(0.443, 0.15, darkSteel, 0, -0.15, z, crank);
-    box(0.40, 0.67, 0.15, steel, 0, 0.285, z, crank);
+    // Recess both web faces just inside the circular ends.
+    box(0.40, 0.67, 0.144, steel, 0, 0.285, z, crank);
     disc(0.211, 0.15, steel, 0, radius, z, crank);
   }
   disc(0.113, 0.80, gold, 0, radius, 0, crank);
@@ -179,6 +180,9 @@ export function makeEngine(T) {
   cylinder(0.049, 0.18, steel, 0, 4.213, 0.10);
   const spark = mesh(new T.IcosahedronGeometry(0.16, 0), glow, 0, 4.115, 0.10);
   const gas = cylinder(0.583, 1, gasMat, 0, 0, 0);
+  // The piston crown closes this volume. Draw the side and top cap only.
+  const bottomCap = gas.geometry.groups.find((group) => group.materialIndex === 2);
+  gas.geometry.setDrawRange(0, bottomCap.start);
   const particles = [];
   for (let i = 0; i < 28; i++) {
     particles.push(mesh(new T.SphereGeometry(0.023 + i % 3 * 0.008, 7, 5), glow, 0, 0, 0));
