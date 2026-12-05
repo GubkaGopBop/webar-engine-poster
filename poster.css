@@ -1,6 +1,6 @@
 /* Hallmark · Console · a white A4 sheet on the graphite workbench */
 @import url("./tokens.css");
-:root { --print-sheet: white; --print-ink: #1b2024; --print-mark: #604400; --print-muted: #41494e; --print-line: #b6bec2; font-family: var(--font-body); background: var(--color-paper); }
+:root { --print-sheet: white; --print-ink: #1b2024; --print-mark: #853b30; --print-muted: #41494e; --print-line: #b6bec2; font-family: var(--font-body); background: var(--color-paper); }
 html, body { overflow-x: clip; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 h1,h2 { min-width: 0; overflow-wrap: break-word; }
@@ -52,3 +52,9 @@ h1,h2 { text-wrap: balance; }
 .print-toolbar button:disabled { background: var(--color-paper-2); color: var(--color-muted); cursor: default; }
 
 .sheet :focus-visible { outline-color: var(--print-mark); }
+
+.print-toolbar { background: #f7f4ec; }
+.print-toolbar a, .print-toolbar button { border-radius: 2px; }
+.print-toolbar button { color: white; background: #993e30; }
+.poster-title { border-top: 4px solid var(--print-ink); padding-top: 5mm; }
+.poster-title h1 { font-family: Georgia, serif; }

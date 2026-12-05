@@ -61,7 +61,7 @@ window.addEventListener('arjs-video-loaded', (event) => {
     return;
   }
   clearTimeout(watch);
-  state('searching', 'Наведите камеру на поршень. Чёрная рамка должна целиком попасть в кадр.');
+  state('searching', 'Наведите камеру на рамку с поршнем.');
   liveVideo?.srcObject?.getVideoTracks().forEach((track) => track.addEventListener('ended', () => {
     if (!closing) fail('Камера отключилась.');
   }, { once: true }));
@@ -73,7 +73,7 @@ async function start() {
     return;
   }
   if (!navigator.mediaDevices?.getUserMedia) {
-    fail('Этот браузер не даёт сайту доступ к камере. Откройте страницу в другом браузере.');
+    fail('Камера недоступна. Откройте страницу в другом браузере.');
     return;
   }
   try {
@@ -111,7 +111,7 @@ async function start() {
         this.el.addEventListener('markerLost', () => {
           found = false;
           controls.hidden = true;
-          state('searching', 'Метка потеряна. Верните её в кадр целиком.');
+          state('searching', 'Метка потеряна. Верните рамку в кадр.');
         });
       },
       tick(_time, delta) {

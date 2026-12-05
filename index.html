@@ -4,21 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Одноцилиндровый бензиновый двигатель в разрезе. Четыре такта в 3D и на плакате с дополненной реальностью.">
-  <meta name="theme-color" content="#17191c">
+  <meta name="theme-color" content="#f7f4ec">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <title>Рабочий цикл</title>
+  <title>Как работает двигатель</title>
 </head>
 <body>
   <main class="page-width">
     <header class="intro">
-      <div>
-        <h1>Рабочий цикл</h1>
-        <p>Учебная модель одноцилиндрового бензинового двигателя с искровым зажиганием.</p>
-      </div>
+      <h1>Как работает двигатель</h1>
       <nav aria-label="Плакат и камера">
         <a class="button secondary" href="poster.html">Плакат A4</a>
-        <a class="button primary camera-button" href="ar.html">Открыть AR-камеру</a>
+        <a class="button primary camera-button" href="ar.html">AR-камера</a>
       </nav>
     </header>
 
@@ -33,24 +30,34 @@
             <button class="ghost" id="front-view" type="button" disabled>Вид спереди</button>
             <button class="ghost" id="reset-view" type="button" disabled>Сброс ракурса</button>
           </div>
-        <label class="shell-setting"><input id="shell" type="checkbox" checked> Показать корпус</label>
-          <span class="stage-hint">Тяните, чтобы повернуть модель. Масштаб меняйте колёсиком или двумя пальцами.</span>
+          <label class="shell-setting"><input id="shell" type="checkbox" checked> Корпус</label>
+
         </figcaption>
       </figure>
 
       <aside class="panel" aria-labelledby="cycle-title">
-        <h2 id="cycle-title">Такты двигателя</h2>
         <div class="phase-grid" role="group" aria-label="Выбор такта">
-          <button type="button" data-phase="0" aria-pressed="true">Впуск<span>от 0 до 180°</span></button>
-          <button type="button" data-phase="1" aria-pressed="false">Сжатие<span>от 180 до 360°</span></button>
-          <button type="button" data-phase="2" aria-pressed="false">Рабочий ход<span>от 360 до 540°</span></button>
-          <button type="button" data-phase="3" aria-pressed="false">Выпуск<span>от 540 до 720°</span></button>
+          <button type="button" data-phase="0" aria-pressed="true">Впуск</button>
+          <button type="button" data-phase="1" aria-pressed="false">Сжатие</button>
+          <button type="button" data-phase="2" aria-pressed="false">Рабочий ход</button>
+          <button type="button" data-phase="3" aria-pressed="false">Выпуск</button>
         </div>
-        <p id="phase-text" class="phase-description">Поршень опускается. Через открытый впускной клапан в цилиндр поступает смесь бензина и воздуха. Выпускной клапан закрыт.</p>
-      </aside>
-      <div class="drive-controls">
+        <div class="phase-note">
+          <h2 id="cycle-title">Впуск</h2>
+          <p id="phase-text">Поршень идёт вниз. Через впускной клапан цилиндр наполняется смесью воздуха и бензина.</p>
+        </div>
+        <figure class="trace">
+          <figcaption>Ход поршня</figcaption>
+          <svg id="stroke-plot" viewBox="0 0 360 88" aria-label="Положение поршня за два оборота коленвала" role="img">
+            <path class="plot-grid" d="M5 8H355 M5 74H355 M92.5 8V74 M180 8V74 M267.5 8V74"/>
+            <path id="stroke-line" class="plot-line"/>
+            <line id="stroke-guide" class="plot-guide" y1="8" y2="74"/>
+            <circle id="stroke-point" r="4"/>
+          </svg>
+          <div class="ticks" aria-hidden="true"><span>0°</span><span>180°</span><span>360°</span><span>540°</span><span>720°</span></div>
+        </figure>
         <div class="timeline">
-          <label for="angle">Угол поворота коленвала</label><output id="angle-value" for="angle">90°</output>
+          <label for="angle">Угол коленвала</label><output id="angle-value" for="angle">90°</output>
           <input id="angle" min="0" max="719" value="90" type="range">
         </div>
         <div class="playback">
@@ -59,18 +66,18 @@
             <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
           </label>
         </div>
-      </div>
+      </aside>
     </section>
 
-    <section class="print-info" aria-labelledby="how-title">
-      <img src="piston-marker.png" alt="Метка с рисунком поршня" width="88" height="88" loading="lazy">
-      <div>
-        <h2 id="how-title">Как увидеть двигатель на плакате</h2>
-        <p><a href="poster.html">Откройте плакат</a> на другом экране или распечатайте его. Отсканируйте QR-код телефоном и разрешите доступ к камере. Наведите её на рисунок поршня так, чтобы чёрная рамка целиком попала в кадр.</p>
-      </div>
-    </section>
+    <footer class="site-footer">
+      <details>
+        <summary>Как включить AR</summary>
+        <div class="ar-help"><img src="piston-marker.png" alt="Метка с поршнем" width="72" height="72">
+        <p><a href="poster.html">Откройте плакат</a> на другом экране или распечатайте его. Сканируйте QR-код телефоном, разрешите доступ к камере и наведите её на рамку с поршнем.</p></div>
+      </details>
+      <a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a>
+    </footer>
   </main>
-  <footer class="page-width site-footer"><span>Цвет газа и фазы клапанов показаны условно.</span><a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a></footer>
   <script type="importmap">{"imports":{"three":"./three-0.164.1.module.js"}}</script>
   <script type="module" src="viewer.js"></script>
 </body>
