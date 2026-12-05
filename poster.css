@@ -1,4 +1,4 @@
-/* Hallmark · Console · a white A4 sheet on the graphite workbench */
+/* Hallmark · Rim · light print sheet in the dark studio */
 @import url("./tokens.css");
 :root { --print-sheet: white; --print-ink: #1b2024; --print-mark: #853b30; --print-muted: #41494e; --print-line: #b6bec2; font-family: var(--font-body); background: var(--color-paper); }
 html, body { overflow-x: clip; }
@@ -9,7 +9,7 @@ body { margin: 0; }
 .print-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); padding: var(--space-sm); }
 .print-toolbar a, .print-toolbar button { display: block; min-height: 44px; font: inherit; text-decoration: none; padding: var(--space-xs) var(--space-sm); background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule-2); border-radius: 6px; cursor: pointer; }
 .sheet { width: min(210mm, 100%); background: var(--print-sheet); color: var(--print-ink); margin: 0 auto var(--space-md); padding: 12mm; }
-.poster-title { padding: 3mm 0 4.5mm; border-bottom: 1px solid var(--print-line); }
+.poster-title { border-top: 3px solid var(--print-ink); padding: 5mm 0 4.5mm; border-bottom: 1px solid var(--print-line); }
 h1 { margin: 0; font-weight: 500; font-size: clamp(2.5rem, 8vw, 3.8rem); line-height: .96; letter-spacing: -.05em; }
 .poster-title div { color: var(--print-muted); margin-top: var(--space-xs); font-size: .98rem; line-height: 1.4; }
 h2 { font-size: 1.25rem; line-height: 1.15; margin: 0; }
@@ -52,9 +52,3 @@ h1,h2 { text-wrap: balance; }
 .print-toolbar button:disabled { background: var(--color-paper-2); color: var(--color-muted); cursor: default; }
 
 .sheet :focus-visible { outline-color: var(--print-mark); }
-
-.print-toolbar { background: #f7f4ec; }
-.print-toolbar a, .print-toolbar button { border-radius: 2px; }
-.print-toolbar button { color: white; background: #993e30; }
-.poster-title { border-top: 4px solid var(--print-ink); padding-top: 5mm; }
-.poster-title h1 { font-family: Georgia, serif; }

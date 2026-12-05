@@ -8,16 +8,21 @@
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
-  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
-  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
-  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75); --color-accent-soft: oklch(29% 0.05 80); --color-focus: oklch(82% 0.15 80);
-  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
-  --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150); --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
-  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
-  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
-  --radius-card: 10px; --radius-pill: 6px; --rule-hair: 1px;
-  --shadow-card: none;
-  --tracking-display: -0.03em; --display-weight: 500;
+  --color-muted-2: oklch(50% 0.010 80);
+  --color-accent-2: oklch(74% 0.12 250); --font-body: var(--font-display);
+  --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.04em; --display-weight: 500;
 }
-:root { --stage-ground: #30393c; }
+/* Studio lighting and controls */
+:root {
+  --color-paper: #101416; --color-paper-2: #1c2326; --color-paper-3: #0c0f10;
+  --color-ink: #f4f3ee; --color-ink-2: #d3d9d8; --color-muted: #a9b5b6;
+  --color-rule: #354044; --color-rule-2: #526166;
+  --color-accent: #ffb580; --color-accent-ink: #311e10; --color-focus: #ffd2ad;
+  --color-cool: #a5dadb; --color-ok: #a4d5b9; --color-bad: #ffbc9b;
+  --stage-back: #1b2428; --stage-rim: #42575f; --stage-floor: #594e43;
+  --glass: #141a1dee; --paper-white: #fff; --print-ink: #172023;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+  --font-outlier: Consolas, ui-monospace, monospace;
+  --radius-card: 12px; --radius-pill: 6px;
+}

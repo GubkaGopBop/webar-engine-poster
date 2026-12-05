@@ -1,84 +1,142 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Одноцилиндровый бензиновый двигатель в разрезе. Четыре такта в 3D и на плакате с дополненной реальностью.">
-  <meta name="theme-color" content="#f7f4ec">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <title>Как работает двигатель</title>
-</head>
-<body>
-  <main class="page-width">
-    <header class="intro">
-      <h1>Как работает двигатель</h1>
-      <nav aria-label="Плакат и камера">
-        <a class="button secondary" href="poster.html">Плакат A4</a>
-        <a class="button primary camera-button" href="ar.html">AR-камера</a>
-      </nav>
-    </header>
-
-    <section class="workspace" id="model" aria-label="Двигатель в разрезе">
-      <figure class="viewer">
-        <div class="stage" id="stage">
-          <p id="viewer-message" class="viewer-message" role="status">Загрузка модели…</p>
-          <noscript><img class="static-model" src="model-preview.png" alt="Разрез двигателя"><p>Включите JavaScript для управления моделью.</p></noscript>
-        </div>
-        <figcaption class="view-tools">
-          <div class="view-actions">
-            <button class="ghost" id="front-view" type="button" disabled>Вид спереди</button>
-            <button class="ghost" id="reset-view" type="button" disabled>Сброс ракурса</button>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Одноцилиндровый бензиновый двигатель в разрезе. Четыре такта в 3D и на плакате с дополненной реальностью.">
+    <meta name="theme-color" content="#111517">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <title>Одноцилиндровый бензиновый двигатель</title>
+  </head>
+  <body>
+    <main class="page-width">
+      <header class="intro">
+        <h1>Одноцилиндровый бензиновый двигатель</h1>
+        <nav aria-label="Плакат и камера">
+          <a class="button secondary" href="poster.html">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3.5h8l4 4V21H6z M14 3.5V8h4 M9 13h6 M9 16.5h5"></path>
+            </svg>Плакат A4</a>
+          <a class="button primary camera-button" href="ar.html">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9V5h4 M17 5h4v4 M21 15v4h-4 M7 19H3v-4 M9 10l3-1.6 3 1.6v3.7l-3 1.7-3-1.7z"></path>
+            </svg>AR-камера</a>
+        </nav>
+      </header>
+      <section class="workspace" id="model" aria-label="Двигатель в разрезе">
+        <div class="studio">
+          <div class="narration">
+            <div class="phase-note">
+              <h2 id="cycle-title">Впуск</h2>
+              <p id="phase-text">Поршень опускается. Через впускной клапан в цилиндр поступает смесь воздуха и бензина.</p>
+            </div>
+            <div class="playback">
+              <button class="button primary" id="play" type="button" aria-pressed="false">Запустить</button>
+              <label class="speed-label" for="speed">Скорость
+                <select id="speed">
+                  <option value="0.5">0,5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+            </div>
           </div>
-          <label class="shell-setting"><input id="shell" type="checkbox" checked> Корпус</label>
-
-        </figcaption>
-      </figure>
-
-      <aside class="panel" aria-labelledby="cycle-title">
+          <figure class="viewer">
+            <div class="stage" id="stage">
+              <p id="viewer-message" class="viewer-message" role="status">Загрузка модели…</p>
+              <noscript>
+                <img class="static-model" src="model-preview.png" alt="Разрез двигателя">
+                <p>Включите JavaScript для управления моделью.</p>
+              </noscript>
+            </div>
+            <figcaption class="view-tools">
+              <div class="view-actions">
+                <button class="ghost" id="front-view" type="button" disabled>
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5h16v14H4z M8 9h8v6H8z"></path>
+                  </svg>Вид спереди</button>
+                <button class="ghost" id="reset-view" type="button" disabled>
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5v5h5 M4.4 10a8 8 0 1 1 .8 7"></path>
+                  </svg>Исходный вид</button>
+              </div>
+              <label class="shell-setting">
+                <input id="shell" type="checkbox" checked> Корпус</label>
+            </figcaption>
+          </figure>
+        </div>
         <div class="phase-grid" role="group" aria-label="Выбор такта">
-          <button type="button" data-phase="0" aria-pressed="true">Впуск</button>
-          <button type="button" data-phase="1" aria-pressed="false">Сжатие</button>
-          <button type="button" data-phase="2" aria-pressed="false">Рабочий ход</button>
-          <button type="button" data-phase="3" aria-pressed="false">Выпуск</button>
+          <button type="button" data-phase="0" aria-pressed="true">
+            <svg class="phase-diagram" aria-hidden="true" viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 31V10h5m5 0h10m5 0h5v21 M14 26h22v5H14z M24 31l-4 7"></path>
+              <path d="M17 4v11m-3 0h6 M33 4v6m-3 0h6"></path>
+              <path class="travel" d="M25 14v9m-3-3 3 3 3-3"></path>
+            </svg>
+            <span>Впуск</span>
+          </button>
+          <button type="button" data-phase="1" aria-pressed="false">
+            <svg class="phase-diagram" aria-hidden="true" viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 31V10h5m5 0h10m5 0h5v21 M14 26h22v5H14z M24 31l-4 7"></path>
+              <path d="M17 4v6m-3 0h6 M33 4v6m-3 0h6"></path>
+              <path class="travel" d="M25 23v-9m-3 3 3-3 3 3"></path>
+            </svg>
+            <span>Сжатие</span>
+          </button>
+          <button type="button" data-phase="2" aria-pressed="false">
+            <svg class="phase-diagram" aria-hidden="true" viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 31V10h5m5 0h10m5 0h5v21 M14 26h22v5H14z M24 31l-4 7"></path>
+              <path d="M17 4v6m-3 0h6 M33 4v6m-3 0h6"></path>
+              <path class="travel" d="M25 14v9m-3-3 3 3 3-3"></path>
+            </svg>
+            <span>Рабочий ход</span>
+          </button>
+          <button type="button" data-phase="3" aria-pressed="false">
+            <svg class="phase-diagram" aria-hidden="true" viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 31V10h5m5 0h10m5 0h5v21 M14 26h22v5H14z M24 31l-4 7"></path>
+              <path d="M17 4v6m-3 0h6 M33 4v11m-3 0h6"></path>
+              <path class="travel" d="M25 23v-9m-3 3 3-3 3 3"></path>
+            </svg>
+            <span>Выпуск</span>
+          </button>
         </div>
-        <div class="phase-note">
-          <h2 id="cycle-title">Впуск</h2>
-          <p id="phase-text">Поршень идёт вниз. Через впускной клапан цилиндр наполняется смесью воздуха и бензина.</p>
+        <div class="instruments">
+          <figure class="trace">
+            <figcaption>Ход поршня</figcaption>
+            <svg id="stroke-plot" aria-label="Положение поршня за два оборота коленвала" role="img" viewBox="0 0 360 88">
+              <path class="plot-grid" d="M5 8H355 M5 74H355 M92.5 8V74 M180 8V74 M267.5 8V74"></path>
+              <path id="stroke-line" class="plot-line"></path>
+              <line id="stroke-guide" class="plot-guide" y1="8" y2="74"></line>
+              <circle id="stroke-point" r="4"></circle>
+            </svg>
+            <div class="ticks" aria-hidden="true">
+              <span>0°</span>
+              <span>180°</span>
+              <span>360°</span>
+              <span>540°</span>
+              <span>720°</span>
+            </div>
+          </figure>
+          <div class="timeline">
+            <label for="angle">Угол коленвала</label>
+            <output id="angle-value" for="angle">90°</output>
+            <input id="angle" min="0" max="719" value="90" type="range">
+          </div>
         </div>
-        <figure class="trace">
-          <figcaption>Ход поршня</figcaption>
-          <svg id="stroke-plot" viewBox="0 0 360 88" aria-label="Положение поршня за два оборота коленвала" role="img">
-            <path class="plot-grid" d="M5 8H355 M5 74H355 M92.5 8V74 M180 8V74 M267.5 8V74"/>
-            <path id="stroke-line" class="plot-line"/>
-            <line id="stroke-guide" class="plot-guide" y1="8" y2="74"/>
-            <circle id="stroke-point" r="4"/>
-          </svg>
-          <div class="ticks" aria-hidden="true"><span>0°</span><span>180°</span><span>360°</span><span>540°</span><span>720°</span></div>
-        </figure>
-        <div class="timeline">
-          <label for="angle">Угол коленвала</label><output id="angle-value" for="angle">90°</output>
-          <input id="angle" min="0" max="719" value="90" type="range">
-        </div>
-        <div class="playback">
-          <button class="button primary" id="play" type="button" aria-pressed="false">Воспроизвести</button>
-          <label class="speed-label" for="speed">Скорость
-            <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
-          </label>
-        </div>
-      </aside>
-    </section>
-
-    <footer class="site-footer">
-      <details>
-        <summary>Как включить AR</summary>
-        <div class="ar-help"><img src="piston-marker.png" alt="Метка с поршнем" width="72" height="72">
-        <p><a href="poster.html">Откройте плакат</a> на другом экране или распечатайте его. Сканируйте QR-код телефоном, разрешите доступ к камере и наведите её на рамку с поршнем.</p></div>
-      </details>
-      <a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a>
-    </footer>
-  </main>
-  <script type="importmap">{"imports":{"three":"./three-0.164.1.module.js"}}</script>
-  <script type="module" src="viewer.js"></script>
-</body>
+      </section>
+      <footer class="site-footer">
+        <details>
+          <summary>Как включить AR</summary>
+          <div class="ar-help">
+            <img src="piston-marker.png" alt="Метка с поршнем" width="72" height="72">
+            <p>
+              <a href="poster.html">Откройте плакат</a> на экране или распечатайте его. Сканируйте QR-код телефоном и наведите камеру на рамку с поршнем.</p>
+          </div>
+        </details>
+        <a href="https://github.com/GubkaGopBop/webar-engine-poster">Исходный код</a>
+      </footer>
+    </main>
+    <script type="importmap">{"imports":{"three":"./three-0.164.1.module.js"}}</script>
+    <script type="module" src="viewer.js"></script>
+  </body>
 </html>

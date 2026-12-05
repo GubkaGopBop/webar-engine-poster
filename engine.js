@@ -97,7 +97,10 @@ export function makeEngine(T) {
   root.add(crank);
   // Main journals end at the webs; the offset pin carries the connecting rod.
   disc(0.151, 0.72, steel, 0, 0, 0.72, crank);
-  disc(0.151, 0.86, steel, 0, 0, -0.79, crank);
+  // The main journal steps down before the timing sprocket. The belt
+  // runs on the teeth, with the smaller shaft and its fastener inside the hub.
+  disc(0.151, 0.70, steel, 0, 0, -0.71, crank);
+  disc(0.066, 0.185, steel, 0, 0, -1.124, crank);
   for (const z of [-0.35, 0.35]) {
     disc(0.443, 0.15, darkSteel, 0, -0.15, z, crank);
     // Recess both web faces just inside the circular ends.
@@ -207,6 +210,8 @@ export function makeEngine(T) {
     }
   }
   pulley(0.110, 16, crank, beltZ);
+  disc(0.085, 0.018, rim, 0, 0, beltZ - 0.056, crank);
+  disc(0.055, 0.027, steel, 0, 0, beltZ - 0.075, crank, 6);
 
   function valve(x, material, event) {
     const item = new T.Group();

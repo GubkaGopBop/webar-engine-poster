@@ -45,21 +45,16 @@ try {
     orbit.update();
   });
 
-  scene.add(new THREE.HemisphereLight(0xe4f6f7, 0x3c4748, 1.42));
-  const key = new THREE.DirectionalLight(0xffe5c4, 2.35);
+  scene.add(new THREE.HemisphereLight(0xe0f3ff, 0x574b43, 1.05));
+  const key = new THREE.DirectionalLight(0xffdeba, 3.3);
   key.position.set(-3, 5, 4);
   scene.add(key);
-  const edge = new THREE.DirectionalLight(0xc3ebee, 2.0);
+  const edge = new THREE.DirectionalLight(0xa7ddff, 4.1);
   edge.position.set(5, 6, -6);
   scene.add(edge);
   engine = makeEngine(THREE);
   scene.add(engine.root);
 
-  const grid = new THREE.GridHelper(12, 24, 0x647d7f, 0x526266);
-  grid.material.opacity = 0.2;
-  grid.material.transparent = true;
-  grid.position.y = -0.02;
-  scene.add(grid);
   const shadowCanvas = document.createElement('canvas');
   shadowCanvas.width = shadowCanvas.height = 96;
   const context = shadowCanvas.getContext('2d');

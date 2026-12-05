@@ -52,7 +52,7 @@ window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
 });
 window.addEventListener('camera-error', () => {
-  fail('Не удалось открыть камеру. Разрешите сайту доступ к ней и закройте приложения, которые её используют.');
+  fail('Не удалось открыть камеру. Проверьте разрешение в браузере и закройте приложения, которые её используют.');
 });
 window.addEventListener('arjs-video-loaded', (event) => {
   liveVideo = event.detail?.component ?? document.getElementById('arjs-video');

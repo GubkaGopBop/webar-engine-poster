@@ -1,4 +1,4 @@
-/* Hallmark · Console · camera controls stay at the screen edges */
+/* Hallmark · Rim · camera and marker tracking */
 html:has(.ar-body), .ar-body { overflow-x: clip; overflow-y: clip; }
 .ar-body { color: var(--color-ink); background: var(--color-paper-3); }
 .ar-top, .ar-hud { position: fixed; z-index: 20; }
@@ -25,9 +25,7 @@ html:has(.ar-body), .ar-body { overflow-x: clip; overflow-y: clip; }
 @media (max-height: 515px) and (orientation: landscape) {
   .ar-hud { left: auto; right: 12px; transform: none; width: min(390px, calc(48% - 18px)); }
 }
-.ar-body { color-scheme: dark; }
-.ar-top .button, .ar-hud .button { background: var(--sheet); border-color: var(--sheet); color: var(--ink); }
-.ar-phase-buttons button { color: var(--color-ink-2); }
-.ar-phase-buttons button:hover { background: var(--color-rule); color: var(--color-ink); }
-.ar-phase-buttons button[aria-pressed="true"] { color: var(--color-accent); border-color: var(--color-accent); }
-.ar-body :focus-visible { outline-color: var(--color-focus); }
+
+.ar-actions .button { background: var(--color-accent); color: var(--color-accent-ink); }
+.ar-top .button { background: var(--glass); }
+.ar-phase-buttons button[aria-pressed="true"] { color: var(--color-accent); }

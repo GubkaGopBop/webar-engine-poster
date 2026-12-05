@@ -48,7 +48,7 @@ export function connectControls(renderAngle, { initialPlay = false, onShellChang
 
   function setPlaying(next) {
     playing = next;
-    play.textContent = playing ? 'Пауза' : 'Воспроизвести';
+    play.textContent = playing ? 'Пауза' : 'Запустить';
     play.setAttribute('aria-pressed', String(playing));
   }
   play.addEventListener('click', () => setPlaying(!playing));
