@@ -1,5 +1,21 @@
 import { cycleAt, phases, radius, rodLength, shaftY, wrapAngle } from './cycle.js';
 
+function describeFrame(frame) {
+  const turn = frame.wrapped % 360;
+  let piston = turn < 180 ? 'Поршень опускается.' : 'Поршень поднимается.';
+  if (turn === 0) piston = 'Поршень в верхней мёртвой точке.';
+  if (turn === 180) piston = 'Поршень в нижней мёртвой точке.';
+
+  const intakeOpen = frame.intakeLift > 0;
+  const exhaustOpen = frame.exhaustLift > 0;
+  let valves = 'Оба клапана закрыты.';
+  if (intakeOpen && exhaustOpen) valves = 'Оба клапана открыты.';
+  else if (intakeOpen) valves = 'Впускной клапан открыт, выпускной закрыт.';
+  else if (exhaustOpen) valves = 'Выпускной клапан открыт, впускной закрыт.';
+
+  return piston + ' ' + phases[frame.index].text + ' ' + valves;
+}
+
 export function connectControls(renderAngle, { initialPlay = false, onShellChange } = {}) {
   const $ = (id) => document.getElementById(id);
   const phaseButtons = [...document.querySelectorAll('[data-phase]')];
@@ -12,6 +28,7 @@ export function connectControls(renderAngle, { initialPlay = false, onShellChang
   let lastPhase = -1;
 
   const phaseTitle = $('cycle-title');
+  const phaseText = $('phase-text');
   const strokeLine = $('stroke-line');
   const point = $('stroke-point');
   const guide = $('stroke-guide');
@@ -27,9 +44,10 @@ export function connectControls(renderAngle, { initialPlay = false, onShellChang
 
   function update() {
     const frame = cycleAt(angle);
+    const description = describeFrame(frame);
+    if (phaseText.textContent !== description) phaseText.textContent = description;
     if (frame.index !== lastPhase) {
       const phase = phases[frame.index];
-      $('phase-text').textContent = phase.text;
       if (phaseTitle) phaseTitle.textContent = phase.name;
       phaseButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === frame.index)));
       lastPhase = frame.index;
