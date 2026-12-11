@@ -24,15 +24,14 @@
   --color-accent: #efebe2; --color-accent-ink: #17181a; --color-accent-2: #cfcdc6;
   --color-focus: #8ec9ff;
 
-  /* Цвета тактов: так принято в учебных разрезах двигателя.
-     Свежая смесь голубая, сжатая тёплая, горение красное, отработавшие газы серые. */
-  --phase-0: #6fb8e6; /* впуск */
-  --phase-1: #e3b94f; /* сжатие */
-  --phase-2: #ee6a4d; /* рабочий ход */
-  --phase-3: #9fa7a3; /* выпуск */
+  /* Цвета тактов совпадают с цветом газа в модели (phases[].color в cycle.js) */
+  --phase-0: #67e4e6; /* впуск */
+  --phase-1: #ffe28b; /* сжатие */
+  --phase-2: #ff9b72; /* рабочий ход */
+  --phase-3: #b8a4ff; /* выпуск */
 
   /* Служебные цвета */
-  --color-cool: #6fb8e6; --color-ok: #a4d5b9; --color-bad: #ffbc9b;
+  --color-cool: #67e4e6; --color-ok: #a4d5b9; --color-bad: #ffbc9b;
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
 
   /* Сцена с моделью */
