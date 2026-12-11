@@ -6,7 +6,7 @@ html:has(.ar-body), .ar-body { overflow-x: clip; overflow-y: clip; }
 #tracking-status { font-weight: 500; color: var(--color-cool); }
 #tracking-status[data-state="found"] { color: var(--color-ok); }
 #tracking-status[data-state="error"] { color: var(--color-bad); }
-.ar-hud p { margin: var(--space-2xs) 0 var(--space-sm); color: var(--color-ink-2); line-height: 1.4; }
+.ar-hud p { margin: var(--space-2xs) 0 var(--space-sm); min-height: 4.2em; color: var(--color-ink-2); line-height: 1.4; }
 #camera-error .button { margin-top: var(--space-xs); }
 .ar-actions { display: flex; align-items: stretch; gap: var(--space-xs); }
 .ar-phase-buttons { flex: 1; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-3xs); }
@@ -17,6 +17,7 @@ html:has(.ar-body), .ar-body { overflow-x: clip; overflow-y: clip; }
 #arjs-video { max-width: none; pointer-events: none; z-index: 0 !important; }
 .ar-body a-scene { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 #error-popup { display: none !important; }
+@media (max-width: 550px) { .ar-hud p { min-height: 5.6em; } }
 @media (max-width: 550px), (max-height: 515px) and (orientation: landscape) {
   .ar-actions { flex-direction: column; }
   .ar-actions .button { min-height: 44px; }

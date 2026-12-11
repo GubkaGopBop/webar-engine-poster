@@ -40,7 +40,10 @@ button:disabled { background: var(--color-paper); color: var(--color-muted); bor
 /* Левая колонка: название и описание сверху, управление прижато к низу */
 .narration { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-xl); padding: clamp(var(--space-lg), 3.5vw, 56px); min-width: 0; }
 .phase-note h2 { color: var(--phase); font-size: clamp(2.6rem, 4.6vw, 4.4rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.02; max-width: none; }
-.phase-note p { color: var(--color-ink-2); font-size: clamp(1rem, 1.18vw, 1.16rem); line-height: 1.55; max-width: 42ch; margin-top: var(--space-md); min-height: 6.2em; }
+.phase-note p { color: var(--color-ink-2); font-size: clamp(1rem, 1.18vw, 1.16rem); line-height: 1.55; max-width: 42ch; margin-top: var(--space-md); min-height: 4.65em; }
+.phase-foot { display: grid; gap: var(--space-lg); }
+.phase-state { display: grid; gap: var(--space-2xs); margin: 0; padding-left: var(--space-sm); border-left: 2px solid var(--phase); color: var(--color-muted); font-size: .94rem; line-height: 1.45; }
+.phase-state span { display: block; }
 .playback { padding-top: var(--space-md); border-top: 1px solid var(--color-rule); gap: var(--space-md); }
 #play { min-width: 156px; }
 #play::before { content: ""; height: 12px; width: 9px; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%); }
@@ -89,13 +92,12 @@ input { accent-color: var(--phase, var(--color-ink)); }
 .plot-guide { stroke: var(--phase); }
 #stroke-point { fill: var(--phase); stroke: var(--color-paper); stroke-width: 1.5; }
 
-/* Одна строка подписей: градусы стоят ровно под линиями сетки (она идёт от 5 до 355 из 360),
-   названия тактов посередине между ними */
-.axis { position: relative; height: 1.6rem; margin-top: var(--space-xs); color: var(--color-muted); font-size: .82rem; }
-.axis .ticks, .axis .strokes { position: absolute; inset-block: 0; inset-inline: calc(100% * 5 / 360); display: grid; align-items: center; }
-.ticks { grid-template-columns: repeat(5, 0); justify-content: space-between; justify-items: center; font-variant-numeric: tabular-nums; }
+/* Градусы стоят ровно под линиями сетки (она идёт от 5 до 355 из 360), названия тактов в строке ниже по центру между ними */
+.axis { margin-top: var(--space-xs); }
+.ticks, .strokes { display: grid; margin-inline: calc(100% * 5 / 360); line-height: 1.6; }
+.ticks { grid-template-columns: repeat(5, 0); justify-content: space-between; justify-items: center; color: var(--color-muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
 .ticks span { white-space: nowrap; }
-.strokes { grid-template-columns: repeat(4, minmax(0, 1fr)); font-family: var(--font-display); font-size: .9rem; }
+.strokes { grid-template-columns: repeat(4, minmax(0, 1fr)); color: var(--color-muted); font-family: var(--font-display); font-size: .95rem; }
 .strokes span { text-align: center; white-space: nowrap; transition: color var(--dur-short); }
 .workspace:has([data-phase="0"][aria-pressed="true"]) .strokes span:nth-child(1),
 .workspace:has([data-phase="1"][aria-pressed="true"]) .strokes span:nth-child(2),
@@ -109,6 +111,9 @@ input { accent-color: var(--phase, var(--color-ink)); }
 .timeline input::-moz-range-track { height: 2px; background: var(--color-rule-2); }
 .timeline input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 24px; margin-top: -11px; background: var(--phase); border: 0; border-radius: 2px; }
 .timeline input::-moz-range-thumb { width: 12px; height: 24px; background: var(--phase); border: 0; border-radius: 2px; }
+.timeline input:focus-visible { outline: none; }
+.timeline input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.timeline input:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (pointer: coarse) {
   .timeline input { height: 44px; }
   .timeline input::-webkit-slider-thumb { width: 16px; height: 30px; margin-top: -14px; }
@@ -150,9 +155,10 @@ input { accent-color: var(--phase, var(--color-ink)); }
   .phase-diagram { width: 36px; height: 32px; }
   .narration { order: 2; gap: var(--space-md); padding: var(--space-md); }
   .phase-note h2 { font-size: 2.6rem; }
-  .phase-note p { margin-top: var(--space-xs); min-height: 6.2em; max-width: none; }
+  .phase-note p { margin-top: var(--space-xs); min-height: 4.65em; max-width: none; }
+  .state-valves, #state-valves { min-height: 2.9em; }
   .instruments { order: 3; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md); border-top: 1px solid var(--color-rule); }
-  .axis .ticks { display: none; }
+  .ticks { display: none; }
   .strokes { font-size: .76rem; }
   .site-footer { padding-bottom: var(--space-lg); }
 }
