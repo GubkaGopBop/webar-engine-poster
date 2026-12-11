@@ -7,10 +7,8 @@
 .page-width { width: min(1320px, calc(100% - clamp(32px, 8vw, 128px))); margin-inline: auto; }
 
 /* Шапка */
-.intro { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); padding-block: var(--space-xl) var(--space-lg); }
-.intro-text { min-width: 0; }
-h1 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); max-width: 30ch; font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
-.intro-text p { margin: var(--space-xs) 0 0; max-width: 56ch; color: var(--color-muted); font-size: .98rem; line-height: 1.45; }
+.intro { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); padding-block: var(--space-lg) var(--space-md); }
+h1 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); max-width: none; font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
 nav, .playback, .view-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); }
 nav { flex-shrink: 0; }
 button, select, summary, input[type="checkbox"], input[type="range"] { cursor: pointer; }
@@ -29,20 +27,28 @@ button:disabled { background: var(--color-paper); color: var(--color-muted); bor
   .intro .camera-button:hover { border-color: var(--color-ink); }
 }
 
-/* Рабочая область */
-.workspace { --phase: var(--phase-0); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); transition: --phase var(--dur-long) var(--ease-out); }
+/* Рабочая область: слева такт и управление, по центру модель, справа график и угол.
+   Верхние блоки боковых колонок стоят на одной линии, нижние тоже. */
+.workspace { --phase: var(--phase-0); display: grid; overflow: clip;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "note stage data" "tabs tabs tabs";
+  background: radial-gradient(ellipse 36% 64% at 50% 46%, var(--stage-rim), transparent), var(--color-paper-2);
+  border: 1px solid var(--color-rule); border-radius: var(--radius-card); transition: --phase var(--dur-long) var(--ease-out); }
 .workspace:has([data-phase="1"][aria-pressed="true"]) { --phase: var(--phase-1); }
 .workspace:has([data-phase="2"][aria-pressed="true"]) { --phase: var(--phase-2); }
 .workspace:has([data-phase="3"][aria-pressed="true"]) { --phase: var(--phase-3); }
-.studio { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); isolation: isolate; border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: radial-gradient(ellipse at 70% 44%, var(--stage-rim), transparent 54%), linear-gradient(110deg, var(--color-paper-2), var(--stage-back)); }
+.studio { display: contents; }
+.narration { grid-area: note; }
+.viewer { grid-area: stage; }
+.instruments { grid-area: data; }
+.workspace .phase-grid { grid-area: tabs; }
 
-/* Левая колонка: название и описание сверху, управление прижато к низу */
+/* Левая колонка */
 .narration { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-xl); padding: clamp(var(--space-lg), 3.5vw, 56px); min-width: 0; }
-.phase-note h2 { color: var(--phase); font-size: clamp(2.6rem, 4.6vw, 4.4rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.02; max-width: none; }
+.phase-note h2 { color: var(--phase); font-size: clamp(2.2rem, 3.6vw, 3.6rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.02; max-width: none; }
 .phase-note p { color: var(--color-ink-2); font-size: clamp(1rem, 1.18vw, 1.16rem); line-height: 1.55; max-width: 42ch; margin-top: var(--space-md); min-height: 4.65em; }
 .phase-foot { display: grid; gap: var(--space-lg); }
-.phase-state { display: grid; gap: var(--space-2xs); margin: 0; padding-left: var(--space-sm); border-left: 2px solid var(--phase); color: var(--color-muted); font-size: .94rem; line-height: 1.45; }
+.phase-state { display: grid; gap: var(--space-2xs); margin: 0; color: var(--color-muted); font-size: .94rem; line-height: 1.45; }
 .phase-state span { display: block; }
 .playback { padding-top: var(--space-md); border-top: 1px solid var(--color-rule); gap: var(--space-md); }
 #play { min-width: 156px; }
@@ -53,7 +59,7 @@ button:disabled { background: var(--color-paper); color: var(--color-muted); bor
 
 /* Модель */
 .viewer { margin: 0; min-width: 0; display: flex; flex-direction: column; }
-.stage { position: relative; display: grid; place-items: center; flex: 1; min-height: clamp(400px, 58vh, 620px); overflow: clip; }
+.stage { position: relative; display: grid; place-items: center; flex: 1; min-height: clamp(420px, 60vh, 640px); overflow: clip; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .stage canvas:active { cursor: grabbing; }
 .viewer-message { position: relative; z-index: 1; padding: var(--space-sm); background: var(--glass); text-align: center; border-radius: var(--radius-pill); }
@@ -67,7 +73,7 @@ input { accent-color: var(--phase, var(--color-ink)); }
 
 /* Выбор такта. У каждой кнопки свой цвет: стрелки на схеме и нижняя полоса. */
 .phase-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: phase; }
-.workspace .phase-grid { background: var(--color-paper-2); border-block: 1px solid var(--color-rule); }
+.workspace .phase-grid { background: var(--color-paper-2); border-top: 1px solid var(--color-rule); }
 .phase-grid button { position: relative; counter-increment: phase; display: flex; align-items: center; justify-content: center; gap: var(--space-sm); min-width: 0; min-height: 46px; padding: var(--space-xs); color: var(--color-ink-2); background: transparent; border: 0; font-size: 1rem; line-height: 1.2; transition: background-color var(--dur-micro), color var(--dur-micro); }
 .workspace .phase-grid button { min-height: 64px; }
 .workspace .phase-grid button::before { content: counter(phase); position: absolute; top: 8px; left: 12px; color: var(--color-muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
@@ -81,30 +87,30 @@ input { accent-color: var(--phase, var(--color-ink)); }
 .phase-diagram .travel { stroke: var(--p, var(--color-ink-2)); stroke-width: 2; }
 @media (hover: hover) { .phase-grid button:hover { background: var(--color-rule); } }
 
-/* График хода поршня и ползунок угла */
-.instruments { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(var(--space-lg), 7vw, 112px); padding: var(--space-lg) clamp(20px, 4vw, 60px) var(--space-lg); background: var(--color-paper); border-radius: 0 0 var(--radius-card) var(--radius-card); }
+/* Правая колонка: график хода поршня и угол коленвала */
+.instruments { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-xl); padding: clamp(var(--space-lg), 3.5vw, 56px); min-width: 0; }
 .trace { margin: 0; min-width: 0; }
 .trace figcaption, .timeline label { font-size: .94rem; color: var(--color-ink-2); }
-.trace svg { width: 100%; height: auto; margin-top: var(--space-xs); overflow: visible; }
+.trace svg { width: 100%; height: auto; margin-top: var(--space-sm); overflow: visible; }
 .plot-line, .plot-grid, .plot-guide { fill: none; vector-effect: non-scaling-stroke; }
 .plot-line { stroke: var(--color-ink-2); stroke-width: 1.5; }
 .plot-grid { stroke: var(--color-rule-2); stroke-dasharray: 2 4; }
 .plot-guide { stroke: var(--phase); }
-#stroke-point { fill: var(--phase); stroke: var(--color-paper); stroke-width: 1.5; }
+#stroke-point { fill: var(--phase); stroke: var(--color-paper-2); stroke-width: 1.5; }
 
 /* Градусы стоят ровно под линиями сетки (она идёт от 5 до 355 из 360), названия тактов в строке ниже по центру между ними */
 .axis { margin-top: var(--space-xs); }
 .ticks, .strokes { display: grid; margin-inline: calc(100% * 5 / 360); line-height: 1.6; }
-.ticks { grid-template-columns: repeat(5, 0); justify-content: space-between; justify-items: center; color: var(--color-muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.ticks { grid-template-columns: repeat(5, 0); justify-content: space-between; justify-items: center; color: var(--color-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
 .ticks span { white-space: nowrap; }
-.strokes { grid-template-columns: repeat(4, minmax(0, 1fr)); color: var(--color-muted); font-family: var(--font-display); font-size: .95rem; }
+.strokes { grid-template-columns: repeat(4, minmax(0, 1fr)); color: var(--color-muted); font-family: var(--font-display); font-size: .82rem; }
 .strokes span { text-align: center; white-space: nowrap; transition: color var(--dur-short); }
 .workspace:has([data-phase="0"][aria-pressed="true"]) .strokes span:nth-child(1),
 .workspace:has([data-phase="1"][aria-pressed="true"]) .strokes span:nth-child(2),
 .workspace:has([data-phase="2"][aria-pressed="true"]) .strokes span:nth-child(3),
 .workspace:has([data-phase="3"][aria-pressed="true"]) .strokes span:nth-child(4) { color: var(--phase); }
 
-.timeline { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-xs); }
+.timeline { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .timeline output { color: var(--color-ink); font: 500 2rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
 .timeline input { grid-column: 1/-1; width: 100%; height: 32px; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; }
 .timeline input::-webkit-slider-runnable-track { height: 2px; background: var(--color-rule-2); }
@@ -119,6 +125,10 @@ input { accent-color: var(--phase, var(--color-ink)); }
   .timeline input::-webkit-slider-thumb { width: 16px; height: 30px; margin-top: -14px; }
   .timeline input::-moz-range-thumb { width: 16px; height: 30px; }
 }
+/* Нижние блоки слева и справа одной высоты, чтобы линии над ними совпадали */
+@media (min-width: 1100px) {
+  .playback, .timeline { min-height: 6.5rem; align-content: center; }
+}
 
 /* Подвал */
 .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-md); padding: var(--space-md) 0 var(--space-xl); color: var(--color-muted); font-size: .88rem; }
@@ -129,35 +139,38 @@ input { accent-color: var(--phase, var(--color-ink)); }
 .ar-help a { white-space: nowrap; }
 .ar-help img { width: 72px; height: 72px; flex: none; }
 
-/* Планшет */
-@media (max-width: 820px) {
+/* Планшет: текст слева, модель справа, ниже такты, затем график и угол в ряд */
+@media (max-width: 1099px) {
   .page-width { width: calc(100% - 32px); }
-  .intro { flex-wrap: wrap; gap: var(--space-md); padding-block: var(--space-lg) var(--space-md); }
+  .intro { flex-wrap: wrap; gap: var(--space-md); }
+  .workspace { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "note stage" "tabs tabs" "data data";
+    background: radial-gradient(ellipse 40% 64% at 68% 46%, var(--stage-rim), transparent), var(--color-paper-2); }
   .narration { padding: var(--space-lg); }
+  .phase-note h2 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
   .view-tools, .view-actions { gap: var(--space-2xs); }
+  .instruments { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(var(--space-lg), 6vw, 80px); padding: var(--space-lg); background: var(--color-paper); }
+  .timeline { padding-top: 0; border-top: 0; }
+  .strokes { font-size: .9rem; }
 }
 
 /* Телефон: модель сверху, затем такты, описание и график. Вертикальные жесты вне сцены прокручивают страницу. */
 @media (max-width: 640px) {
   .page-width { width: calc(100% - 24px); }
   h1 { font-size: 1.5rem; max-width: 24ch; }
-  .intro-text p { font-size: .92rem; }
   .intro nav { width: 100%; }
   .intro nav .button { flex: 1; padding-inline: var(--space-sm); }
-  .studio { display: contents; }
-  .workspace { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .viewer { order: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; background: radial-gradient(ellipse at 54% 42%, var(--stage-rim), transparent 72%), var(--stage-back); }
+  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "tabs" "note" "data"; background: var(--color-paper-2); }
+  .viewer { background: radial-gradient(ellipse at 54% 42%, var(--stage-rim), transparent 72%), var(--stage-back); }
   .stage { min-height: clamp(320px, 56vh, 500px); min-height: clamp(320px, 56svh, 500px); }
   .view-tools { margin: 0 var(--space-2xs) var(--space-xs); }
-  .workspace .phase-grid { order: 1; }
   .phase-grid button { flex-direction: column; gap: var(--space-2xs); padding: var(--space-md) var(--space-2xs) var(--space-xs); font-size: .86rem; }
   .workspace .phase-grid button::before { top: 5px; left: 7px; }
   .phase-diagram { width: 36px; height: 32px; }
-  .narration { order: 2; gap: var(--space-md); padding: var(--space-md); }
+  .narration { gap: var(--space-md); padding: var(--space-md); }
   .phase-note h2 { font-size: 2.6rem; }
-  .phase-note p { margin-top: var(--space-xs); min-height: 4.65em; max-width: none; }
+  .phase-note p { margin-top: var(--space-xs); max-width: none; }
   .state-valves, #state-valves { min-height: 2.9em; }
-  .instruments { order: 3; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md); border-top: 1px solid var(--color-rule); }
+  .instruments { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md); border-top: 1px solid var(--color-rule); }
   .ticks { display: none; }
   .strokes { font-size: .76rem; }
   .site-footer { padding-bottom: var(--space-lg); }
