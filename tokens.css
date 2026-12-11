@@ -1,28 +1,49 @@
 :root {
   color-scheme: dark;
+
+  /* Отступы и размеры текста */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
   --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+
+  /* Движение */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+
+  /* Сетка и слои (используются base.css и ar.css) */
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-muted-2: oklch(50% 0.010 80);
-  --color-accent-2: oklch(74% 0.12 250); --font-body: var(--font-display);
   --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.04em; --display-weight: 500;
-}
-/* Studio lighting and controls */
-:root {
-  --color-paper: #101416; --color-paper-2: #1c2326; --color-paper-3: #0c0f10;
-  --color-ink: #f4f3ee; --color-ink-2: #d3d9d8; --color-muted: #a9b5b6;
-  --color-rule: #354044; --color-rule-2: #526166;
-  --color-accent: #ffb580; --color-accent-ink: #311e10; --color-focus: #ffd2ad;
-  --color-cool: #a5dadb; --color-ok: #a4d5b9; --color-bad: #ffbc9b;
-  --stage-back: #1b2428; --stage-rim: #42575f; --stage-floor: #594e43;
-  --glass: #141a1dee; --paper-white: #fff; --print-ink: #172023;
-  --font-display: "Segoe UI", system-ui, sans-serif;
-  --font-outlier: Consolas, ui-monospace, monospace;
-  --radius-card: 12px; --radius-pill: 6px;
+
+  /* Поверхности: серый чугун, без синего и зелёного оттенка */
+  --color-paper: #17181a; --color-paper-2: #212326; --color-paper-3: #101112;
+  --color-ink: #efebe2; --color-ink-2: #cfcdc6; --color-muted: #a2a39e; --color-muted-2: #7c7d79;
+  --color-rule: #34363a; --color-rule-2: #565960;
+
+  /* Кнопки и выделение: светлая заливка. Цвет в интерфейсе занят тактами. */
+  --color-accent: #efebe2; --color-accent-ink: #17181a; --color-accent-2: #cfcdc6;
+  --color-focus: #8ec9ff;
+
+  /* Цвета тактов: так принято в учебных разрезах двигателя.
+     Свежая смесь голубая, сжатая тёплая, горение красное, отработавшие газы серые. */
+  --phase-0: #6fb8e6; /* впуск */
+  --phase-1: #e3b94f; /* сжатие */
+  --phase-2: #ee6a4d; /* рабочий ход */
+  --phase-3: #9fa7a3; /* выпуск */
+
+  /* Служебные цвета */
+  --color-cool: #6fb8e6; --color-ok: #a4d5b9; --color-bad: #ffbc9b;
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+
+  /* Сцена с моделью */
+  --stage-back: #1d2022; --stage-rim: #3b4247; --stage-floor: #4a443d;
+  --glass: #17181aee; --paper-white: #fff; --print-ink: #172023;
+
+  /* Шрифты: одно семейство, два начертания по ширине. Кириллица есть в обоих. */
+  --font-display: "Fira Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-outlier: var(--font-display);
+
+  --tracking-display: -0.01em; --display-weight: 500;
+  --radius-card: 6px; --radius-pill: 3px;
 }

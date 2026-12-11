@@ -4,8 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Обучающий WebAR-плакат. Четыре такта одноцилиндрового бензинового двигателя в 3D и над печатной меткой.">
-    <meta name="theme-color" content="#111517">
+    <meta name="theme-color" content="#17181a">
     <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600&family=Fira+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
     <title>Одноцилиндровый бензиновый двигатель</title>
   </head>
@@ -31,6 +34,16 @@
               <h2 id="cycle-title">Впуск</h2>
               <p id="phase-text">Поршень опускается. В цилиндр поступает топливовоздушная смесь. Впускной клапан открыт, выпускной закрыт.</p>
             </div>
+            <dl class="valves">
+              <div class="valve valve-in">
+                <dt>Впускной клапан</dt>
+                <dd></dd>
+              </div>
+              <div class="valve valve-out">
+                <dt>Выпускной клапан</dt>
+                <dd></dd>
+              </div>
+            </dl>
             <div class="playback">
               <button class="button primary" id="play" type="button" aria-pressed="false">Запустить</button>
               <label class="speed-label" for="speed">Скорость
@@ -59,7 +72,7 @@
                 <button class="ghost" id="reset-view" type="button" disabled>
                   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 5v5h5 M4.4 10a8 8 0 1 1 .8 7"></path>
-                  </svg>Исходный вид</button>
+                  </svg>Сбросить вид</button>
               </div>
               <label class="shell-setting">
                 <input id="shell" type="checkbox" checked> Корпус</label>
@@ -115,6 +128,12 @@
               <span>360°</span>
               <span>540°</span>
               <span>720°</span>
+            </div>
+            <div class="strokes" aria-hidden="true">
+              <span>Впуск</span>
+              <span>Сжатие</span>
+              <span>Рабочий ход</span>
+              <span>Выпуск</span>
             </div>
           </figure>
           <div class="timeline">
