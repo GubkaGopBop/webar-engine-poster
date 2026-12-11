@@ -2,9 +2,9 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Обучающий WebAR-плакат. Четыре такта одноцилиндрового бензинового двигателя в 3D и над печатной меткой.">
-    <meta name="theme-color" content="#17181a">
+    <meta name="theme-color" content="#111214">
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,10 @@
   <body>
     <main class="page-width">
       <header class="intro">
-        <h1>Одноцилиндровый бензиновый двигатель</h1>
+        <div class="intro-text">
+          <h1>Одноцилиндровый бензиновый двигатель</h1>
+          <p>Четыре такта в 3D и в AR: наведите камеру телефона на метку с плаката.</p>
+        </div>
         <nav aria-label="Плакат и камера">
           <a class="button secondary" href="poster.html">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -112,18 +115,20 @@
               <line id="stroke-guide" class="plot-guide" y1="8" y2="74"></line>
               <circle id="stroke-point" r="4"></circle>
             </svg>
-            <div class="ticks" aria-hidden="true">
-              <span>0°</span>
-              <span>180°</span>
-              <span>360°</span>
-              <span>540°</span>
-              <span>720°</span>
-            </div>
-            <div class="strokes" aria-hidden="true">
-              <span>Впуск</span>
-              <span>Сжатие</span>
-              <span>Рабочий ход</span>
-              <span>Выпуск</span>
+            <div class="axis" aria-hidden="true">
+              <div class="ticks">
+                <span>0°</span>
+                <span>180°</span>
+                <span>360°</span>
+                <span>540°</span>
+                <span>720°</span>
+              </div>
+              <div class="strokes">
+                <span>Впуск</span>
+                <span>Сжатие</span>
+                <span>Рабочий ход</span>
+                <span>Выпуск</span>
+              </div>
             </div>
           </figure>
           <div class="timeline">

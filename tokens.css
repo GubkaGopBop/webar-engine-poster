@@ -16,12 +16,12 @@
   --rule-hair: 1px; --shadow-card: none;
 
   /* Поверхности: серый чугун, без синего и зелёного оттенка */
-  --color-paper: #17181a; --color-paper-2: #212326; --color-paper-3: #101112;
+  --color-paper: #111214; --color-paper-2: #1b1d20; --color-paper-3: #0b0c0d;
   --color-ink: #efebe2; --color-ink-2: #cfcdc6; --color-muted: #a2a39e; --color-muted-2: #7c7d79;
-  --color-rule: #34363a; --color-rule-2: #565960;
+  --color-rule: #2c2f33; --color-rule-2: #4e5258;
 
   /* Кнопки и выделение: светлая заливка. Цвет в интерфейсе занят тактами. */
-  --color-accent: #efebe2; --color-accent-ink: #17181a; --color-accent-2: #cfcdc6;
+  --color-accent: #efebe2; --color-accent-ink: #111214; --color-accent-2: #cfcdc6;
   --color-focus: #8ec9ff;
 
   /* Цвета тактов совпадают с цветом газа в модели (phases[].color в cycle.js) */
@@ -35,8 +35,8 @@
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
 
   /* Сцена с моделью */
-  --stage-back: #1d2022; --stage-rim: #3b4247; --stage-floor: #4a443d;
-  --glass: #17181aee; --paper-white: #fff; --print-ink: #172023;
+  --stage-back: #1f2226; --stage-rim: #343c42; --stage-floor: #4a443d;
+  --glass: #111214ee; --paper-white: #fff; --print-ink: #172023;
 
   /* Шрифты: одно семейство, два начертания по ширине. Кириллица есть в обоих. */
   --font-display: "Fira Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
