@@ -1,59 +1,21 @@
 import { cycleAt, phases, radius, rodLength, shaftY, wrapAngle } from './cycle.js';
 
-function describeParts(frame) {
-  const turn = frame.wrapped % 360;
-  let piston = turn < 180 ? 'Поршень опускается.' : 'Поршень поднимается.';
-  if (turn === 0) piston = 'Поршень в верхней мёртвой точке.';
-  if (turn === 180) piston = 'Поршень в нижней мёртвой точке.';
-
-  const intakeOpen = frame.intakeLift > 0;
-  const exhaustOpen = frame.exhaustLift > 0;
-  let valves = 'Оба клапана закрыты.';
-  if (intakeOpen && exhaustOpen) valves = 'Оба клапана открыты.';
-  else if (intakeOpen) valves = 'Впускной клапан открыт, выпускной закрыт.';
-  else if (exhaustOpen) valves = 'Выпускной клапан открыт, впускной закрыт.';
-
-  return { piston, valves, phase: phases[frame.index].text };
+function pistonState(angle) {
+  const turn = angle % 360;
+  if (turn === 0) return 'В верхней мёртвой точке';
+  if (turn === 180) return 'В нижней мёртвой точке';
+  return turn < 180 ? 'Опускается' : 'Поднимается';
 }
 
-// Текст не подменяется рывком: старый уходит вверх, новый поднимается снизу.
-// Если текст меняется снова до конца анимации, показывается последний.
-const swaps = new WeakMap();
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function swapText(element, text, immediate = false) {
-  if (!element) return;
-  let state = swaps.get(element);
-  if (!state) { state = { busy: false, pending: null }; swaps.set(element, state); }
-  if (text === (state.pending ?? element.textContent)) return;
-  if (immediate || reducedMotion() || document.hidden || !element.animate) {
-    state.pending = null;
-    element.textContent = text;
-    return;
-  }
-  state.pending = text;
-  if (!state.busy) runSwap(element, state);
+function valveSummary(intake, exhaust) {
+  if (intake && exhaust) return 'Оба клапана открыты.';
+  if (intake) return 'Впускной клапан открыт, выпускной закрыт.';
+  if (exhaust) return 'Выпускной клапан открыт, впускной закрыт.';
+  return 'Оба клапана закрыты.';
 }
 
-function runSwap(element, state) {
-  state.busy = true;
-  const leaving = element.animate(
-    [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
-    { duration: 120, easing: 'ease-in', fill: 'forwards' },
-  );
-  leaving.onfinish = () => {
-    element.textContent = state.pending;
-    state.pending = null;
-    const entering = element.animate(
-      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-    );
-    leaving.cancel();
-    entering.onfinish = entering.oncancel = () => {
-      state.busy = false;
-      if (state.pending !== null) runSwap(element, state);
-    };
-  };
+function setText(element, text) {
+  if (element && element.textContent !== text) element.textContent = text;
 }
 
 export function connectControls(renderAngle, { initialPlay = false, onShellChange } = {}) {
@@ -69,14 +31,14 @@ export function connectControls(renderAngle, { initialPlay = false, onShellChang
 
   const phaseTitle = $('cycle-title');
   const phaseText = $('phase-text');
-  const stateLine = $('phase-state');
   const statePiston = $('state-piston');
-  const stateValves = $('state-valves');
+  const stateIntake = $('state-intake');
+  const stateExhaust = $('state-exhaust');
   const strokeLine = $('stroke-line');
   const point = $('stroke-point');
   const guide = $('stroke-guide');
   const plotX = (degrees) => 5 + 350 * degrees / 720;
-  const plotY = (height) => 8 + 66 * (shaftY + rodLength + radius - height) / (2 * radius);
+  const plotY = (height) => 8 + 136 * (shaftY + rodLength + radius - height) / (2 * radius);
   if (strokeLine) {
     const points = [];
     for (let degrees = 0; degrees <= 720; degrees += 4) {
@@ -87,23 +49,29 @@ export function connectControls(renderAngle, { initialPlay = false, onShellChang
 
   function update() {
     const frame = cycleAt(angle);
-    const first = lastPhase === -1;
-    const parts = describeParts(frame);
-    if (stateLine) {
-      swapText(phaseText, parts.phase, first);
-      swapText(statePiston, parts.piston, first);
-      swapText(stateValves, parts.valves, first);
+    const phase = phases[frame.index];
+    const piston = pistonState(frame.wrapped);
+    const intake = frame.intakeLift > 0;
+    const exhaust = frame.exhaustLift > 0;
+    if (statePiston) {
+      setText(phaseText, phase.text);
+      setText(statePiston, piston);
+      setText(stateIntake, intake ? 'Открыт' : 'Закрыт');
+      setText(stateExhaust, exhaust ? 'Открыт' : 'Закрыт');
     } else {
-      swapText(phaseText, parts.piston + ' ' + parts.phase + ' ' + parts.valves, first);
+      // В режиме AR все сведения помещаются в одной подписи.
+      const motion = frame.wrapped % 180 === 0
+        ? `Поршень ${piston.toLowerCase()}.`
+        : phase.arText ?? phase.text;
+      setText(phaseText, `${motion} ${valveSummary(intake, exhaust)}`);
     }
     if (frame.index !== lastPhase) {
-      const phase = phases[frame.index];
-      swapText(phaseTitle, phase.name, first);
+      setText(phaseTitle, phase.name);
       phaseButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === frame.index)));
       lastPhase = frame.index;
     }
     if (angleInput) angleInput.value = String(Math.floor(frame.wrapped));
-    if (angleLabel) angleLabel.textContent = Math.floor(frame.wrapped) + '°';
+    setText(angleLabel, Math.floor(frame.wrapped) + '°');
     if (point) {
       const x = plotX(frame.wrapped);
       point.setAttribute('cx', x);
